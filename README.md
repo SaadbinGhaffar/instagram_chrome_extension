@@ -1,234 +1,216 @@
-# 🤖 Instagram AI Copilot
+# ✨ Instagram AI Copilot
 
-A real-time AI reply suggestion assistant for Instagram Web DMs. This Chrome extension helps you craft the perfect replies by analyzing conversation context and generating intelligent suggestions.
+> Your intelligent DM assistant - Never run out of things to say!
 
-![Instagram AI Copilot](https://img.shields.io/badge/Chrome-Extension-blue?style=flat-square&logo=google-chrome)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-green?style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-18+-brightgreen?style=flat-square&logo=node.js)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## ✨ Features
+## 🚀 Features
 
-- 🔍 **Smart Message Extraction**: Automatically extracts the last 5-10 messages from your conversation
-- 🤖 **AI-Powered Suggestions**: Generates 3 contextual reply suggestions using Groq's Llama 3 70B model
-- 🎭 **Multiple Personalities**: Choose from 7 different reply styles (Neutral, Flirty, Confident, Funny, Professional, Emotional, Short)
-- 🎨 **Clean UI**: Minimal, modern interface that doesn't break Instagram's layout
-- 🌙 **Dark Mode Support**: Automatically adapts to Instagram's theme
-- 🔒 **Privacy First**: Messages are only sent to your own backend, never stored
+### Core Features
+
+- **AI-Powered Reply Suggestions** - Get 3 contextually relevant reply options instantly
+- **7 Personality Modes** - Neutral, Flirty, Confident, Funny, Professional, Emotional, Short
+- **Context-Aware Analysis** - AI reads the entire conversation for relevant responses
+- **One-Click Insert** - Click any suggestion to insert it into the message box
+- **Dark Mode Support** - Seamlessly adapts to Instagram's theme
+
+### Monetization Features
+
+- **User Authentication** - JWT-based signup/login system
+- **Usage Tracking** - Free tier limited to 5 suggestions/day
+- **Premium Tiers** - Pro ($9/mo) and Business ($29/mo) plans
+- **Stripe Integration** - Ready for payment processing (placeholder implementation)
+- **Landing Page** - Beautiful marketing website with pricing
 
 ## 📁 Project Structure
 
 ```
 ChatBot_Insta_Extension/
-├── backend/                    # Node.js Backend Server
+├── backend/                    # Node.js API server
 │   ├── src/
-│   │   ├── server.js          # Express server entry point
+│   │   ├── server.js          # Main Express server
 │   │   ├── routes/
-│   │   │   └── generateReply.js
+│   │   │   ├── generateReply.js  # AI reply generation
+│   │   │   ├── auth.js           # Authentication routes
+│   │   │   └── payments.js       # Stripe payment routes
 │   │   ├── services/
-│   │   │   └── aiService.js   # Groq API integration
+│   │   │   └── aiService.js      # Groq AI integration
 │   │   ├── middleware/
-│   │   │   └── errorHandler.js
+│   │   │   └── errorHandler.js   # Error handling
 │   │   └── utils/
-│   │       └── validators.js
-│   ├── package.json
-│   ├── .env.example
-│   └── .gitignore
-│
+│   │       └── validators.js     # Input validation
+│   ├── .env.example           # Environment template
+│   └── package.json
 ├── extension/                  # Chrome Extension
-│   ├── manifest.json          # Extension manifest (v3)
+│   ├── manifest.json          # Extension manifest
+│   ├── content.js             # Instagram page injection
 │   ├── background.js          # Service worker
-│   ├── content.js             # Content script (main logic)
-│   ├── styles.css             # Injected styles
-│   ├── popup.html             # Settings popup UI
-│   ├── popup.js               # Popup functionality
-│   └── icons/                 # Extension icons
-│       ├── icon16.png
-│       ├── icon32.png
-│       ├── icon48.png
-│       └── icon128.png
-│
-└── README.md
+│   ├── popup.html             # Extension popup UI
+│   ├── popup.js               # Popup logic
+│   └── styles.css             # Extension styles
+└── website/                   # Marketing Website
+    ├── index.html             # Landing page
+    ├── login.html             # Login page
+    ├── signup.html            # Signup page
+    ├── dashboard.html         # User dashboard
+    ├── styles.css             # Website styles
+    ├── script.js              # Landing page JS
+    ├── auth.css               # Auth pages styles
+    └── auth.js                # Auth logic
 ```
 
-## 🚀 Installation
+## 🛠️ Installation
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 18+
 - Chrome browser
-- Groq API key (get one at [console.groq.com](https://console.groq.com))
+- Groq API key ([Get one free](https://console.groq.com))
 
 ### Backend Setup
 
-1. **Navigate to backend directory:**
+1. **Clone and install dependencies:**
 
-   ```bash
-   cd backend
-   ```
+```bash
+cd backend
+npm install
+```
 
-2. **Install dependencies:**
+2. **Configure environment variables:**
 
-   ```bash
-   npm install
-   ```
+```bash
+cp .env.example .env
+# Edit .env and add your GROQ_API_KEY
+```
 
-3. **Configure environment variables:**
+3. **Start the server:**
 
-   ```bash
-   # Copy the example env file
-   cp .env.example .env
+```bash
+npm run dev
+```
 
-   # Edit .env and add your Groq API key
-   GROQ_API_KEY=your_groq_api_key_here
-   PORT=3000
-   ```
-
-4. **Start the server:**
-
-   ```bash
-   # Development (with auto-reload)
-   npm run dev
-
-   # Production
-   npm start
-   ```
-
-5. **Verify it's running:**
-   - Open http://localhost:3000/health
-   - You should see: `{"status":"ok","message":"Instagram AI Copilot API is running"}`
+The server will start at `http://localhost:3000`
 
 ### Chrome Extension Setup
 
-1. **Open Chrome Extensions page:**
-   - Go to `chrome://extensions/`
-   - Or: Menu → More Tools → Extensions
+1. Open Chrome and go to `chrome://extensions/`
+2. Enable "Developer mode" (top right)
+3. Click "Load unpacked"
+4. Select the `extension/` folder
+5. The extension icon will appear in your toolbar
 
-2. **Enable Developer Mode:**
-   - Toggle "Developer mode" in the top right corner
+### Website Setup
 
-3. **Load the extension:**
-   - Click "Load unpacked"
-   - Select the `extension` folder from this project
+1. Open `website/index.html` in a browser, or
+2. Use a local server:
 
-4. **Configure the extension:**
-   - Click the extension icon in Chrome toolbar
-   - Verify API URL is `http://localhost:3000`
-   - Choose your preferred personality
-   - Click "Save Settings"
-
-## 🎯 Usage
-
-1. **Go to Instagram Web:** Navigate to [instagram.com](https://www.instagram.com)
-
-2. **Open a DM conversation:** Click on any direct message thread
-
-3. **Look for the AI button:** You'll see a `✨ AI Suggest` button near the message input
-
-4. **Get suggestions:** Click the button to generate 3 reply suggestions
-
-5. **Use a suggestion:** Click any suggestion to auto-fill the input (won't auto-send)
-
-6. **Edit and send:** Review the suggestion, edit if needed, then send manually
-
-## 🎭 Personality Types
-
-| Personality     | Description                            |
-| --------------- | -------------------------------------- |
-| 😐 Neutral      | Balanced, friendly, and conversational |
-| 😘 Flirty       | Playful, charming, subtly flirtatious  |
-| 💪 Confident    | Assertive and direct                   |
-| 😄 Funny        | Witty and humorous                     |
-| 👔 Professional | Formal and business-appropriate        |
-| ❤️ Emotional    | Empathetic and warm                    |
-| ⚡ Short        | Brief, 1-2 sentences max               |
-
-## 🔧 API Reference
-
-### Generate Reply
-
-**Endpoint:** `POST /generate-reply`
-
-**Request Body:**
-
-```json
-{
-  "conversation": [
-    { "role": "user", "content": "Hey, how are you?" },
-    { "role": "me", "content": "I'm doing great! Just got back from the gym" },
-    { "role": "user", "content": "Nice! What exercises did you do?" }
-  ],
-  "personality": "confident"
-}
+```bash
+npx serve website
 ```
 
-**Response:**
+## 🔧 API Endpoints
 
-```json
-{
-  "replies": [
-    "I crushed a full upper body workout today! Bench press, rows, and some killer shoulder exercises. Feeling pumped! 💪",
-    "Hit chest and back today! Nothing beats that post-workout feeling. You work out too?",
-    "Full push-pull session! Started with heavy bench and ended with some lat pulldowns. What about you, you into fitness?"
-  ]
-}
+### Public Endpoints
+
+| Method | Endpoint          | Description             |
+| ------ | ----------------- | ----------------------- |
+| GET    | `/health`         | Health check            |
+| GET    | `/pricing`        | Get pricing info        |
+| POST   | `/generate-reply` | Generate AI suggestions |
+
+### Authentication
+
+| Method | Endpoint                | Description        |
+| ------ | ----------------------- | ------------------ |
+| POST   | `/auth/signup`          | Create account     |
+| POST   | `/auth/login`           | Login              |
+| GET    | `/auth/me`              | Get user profile   |
+| POST   | `/auth/check-usage`     | Check usage limits |
+| POST   | `/auth/increment-usage` | Track usage        |
+| POST   | `/auth/upgrade`         | Upgrade plan       |
+
+### Payments (Ready for Stripe)
+
+| Method | Endpoint                            | Description      |
+| ------ | ----------------------------------- | ---------------- |
+| POST   | `/payments/create-checkout-session` | Start checkout   |
+| POST   | `/payments/webhook`                 | Stripe webhooks  |
+| POST   | `/payments/create-portal-session`   | Billing portal   |
+| GET    | `/payments/subscription-status`     | Get subscription |
+
+## 💰 Pricing Tiers
+
+| Feature           | Free | Pro ($9/mo) | Business ($29/mo) |
+| ----------------- | ---- | ----------- | ----------------- |
+| Daily suggestions | 5    | Unlimited   | Unlimited         |
+| Personality modes | 3    | 7           | 7 + Custom        |
+| Team members      | 1    | 1           | 5                 |
+| Priority support  | ❌   | ✅          | ✅                |
+| Analytics         | ❌   | ❌          | ✅                |
+
+## 🔐 Environment Variables
+
+```bash
+# Required
+GROQ_API_KEY=your_groq_api_key
+JWT_SECRET=your_jwt_secret
+
+# Optional
+PORT=3000
+FRONTEND_URL=http://localhost:5500
+
+# Stripe (for payments)
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
 ```
 
-## 🔄 Switching from Groq to OpenAI
+## 🚀 Deployment
 
-The backend is designed for easy provider switching:
+### Backend (Render/Railway/Heroku)
 
-1. **Install OpenAI package:**
+1. Push code to GitHub
+2. Connect your hosting provider
+3. Set environment variables
+4. Deploy!
 
-   ```bash
-   npm install openai
-   ```
+### Extension (Chrome Web Store)
 
-2. **Update `.env`:**
+1. Create a Chrome Developer account ($5 one-time fee)
+2. Create a ZIP of the `extension/` folder
+3. Submit for review
+4. Publish!
 
-   ```env
-   OPENAI_API_KEY=your_openai_api_key_here
-   AI_PROVIDER=openai
-   ```
+### Website (Vercel/Netlify)
 
-3. **Modify `aiService.js`:**
-   - Uncomment the OpenAI import and client initialization
-   - Change `generateWithGroq` to `generateWithOpenAI` in the `generateReplies` function
-   - Update model to `gpt-4-turbo-preview` or your preferred model
+1. Connect your repo
+2. Set build directory to `website/`
+3. Deploy!
 
-## 🔒 Security Notes
+## 📈 Future Enhancements
 
-- The extension only activates on Instagram domains
-- Messages are sent only to your configured backend, never to third parties
-- No data is stored persistently (except your settings in Chrome storage)
-- API keys are never exposed in the extension
-
-## 🐛 Troubleshooting
-
-### "API not responding" error
-
-- Make sure the backend server is running
-- Check if the API URL in settings matches your server
-- Verify GROQ_API_KEY is set correctly in `.env`
-
-### Button not appearing
-
-- Refresh Instagram page
-- Make sure you're in a DM conversation (URL contains `/direct/`)
-- Check Chrome console for errors (F12 → Console)
-
-### "No messages found" error
-
-- Instagram may have updated their DOM structure
-- Open an issue with the Chrome console logs
-
-## 📜 License
-
-MIT License - feel free to use and modify!
+- [ ] Database integration (PostgreSQL/MongoDB)
+- [ ] Real Stripe payment processing
+- [ ] Google OAuth login
+- [ ] Mobile app version
+- [ ] Analytics dashboard
+- [ ] Custom personality training
+- [ ] Multi-language support
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+## 📄 License
+
+MIT License - feel free to use this for personal or commercial projects.
+
+## 🆘 Support
+
+- Email: support@aicopilot.com
+- Twitter: @aicopilot
+- Issues: GitHub Issues
+
 ---
 
-**Note:** This is an assistant tool, not an automation bot. It helps you craft replies but never sends messages automatically.
+Made with ❤️ by Saad
