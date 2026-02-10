@@ -40,6 +40,13 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
+// ═══════════════════════════════════════
+// Stripe webhook needs RAW body (must be before express.json())
+// ═══════════════════════════════════════
+app.use("/payments/webhook", express.raw({ type: "application/json" }));
+
+// JSON parsing for all other routes
 app.use(express.json());
 
 // ═══════════════════════════════════════

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Rizz Pro! 💕 | Rizz.AI</title>
+    <meta
+      name="description"
+      content="Your subscription is confirmed! Get ready to level up your dating conversations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --pink: #ec4899;
+        --purple: #8b5cf6;
+        --dark: #0f0a1a;
+        --dark-card: rgba(255, 255, 255, 0.06);
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.1);
+        --gradient-main: linear-gradient(135deg, #ec4899, #8b5cf6);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* Animated background */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 30% 20%,
+            rgba(236, 72, 153, 0.12) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 70% 80%,
+            rgba(139, 92, 246, 0.12) 0%,
+            transparent 50%
+          );
+        animation: bgFloat 20s ease-in-out infinite;
+        z-index: 0;
+      }
+      @keyframes bgFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-3%, 3%);
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 560px;
+        width: 90%;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* Confetti effect */
+      .confetti-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        top: -20px;
+        animation: confettiFall 3s ease-in forwards;
+      }
+      .confetti.circle {
+        border-radius: 50%;
+      }
+      .confetti.square {
+        border-radius: 2px;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Success card */
+      .success-card {
+        background: var(--dark-card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 48px 40px;
+        backdrop-filter: blur(20px);
+        animation: cardSlideUp 0.6s ease-out;
+      }
+      @keyframes cardSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .check-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 24px;
+        background: var(--gradient-main);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        animation: bounceIn 0.8s ease-out 0.3s both;
+        box-shadow: 0 8px 32px rgba(236, 72, 153, 0.3);
+      }
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      h1 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        background: var(--gradient-main);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: var(--text-muted);
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      /* Plan details */
+      .plan-details {
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 32px;
+        text-align: left;
+      }
+
+      .plan-details .plan-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--purple);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+      }
+
+      .plan-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .plan-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .plan-features li .feat-icon {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+
+      /* Buttons */
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+
+      .btn-primary {
+        background: var(--gradient-main);
+        color: white;
+        box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(236, 72, 153, 0.4);
+      }
+
+      .btn-secondary {
+        background: var(--dark-card);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+      }
+
+      /* Loading state */
+      .loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 40px;
+      }
+      .loading .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid var(--border);
+        border-top-color: var(--pink);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Error state */
+      .error-state {
+        color: #ef4444;
+        padding: 20px;
+      }
+
+      /* Footer note */
+      .footer-note {
+        margin-top: 24px;
+        font-size: 12px;
+        color: var(--text-muted);
+        opacity: 0.6;
+      }
+
+      @media (max-width: 480px) {
+        .success-card {
+          padding: 32px 24px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Confetti -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <div class="container">
+      <div class="success-card" id="success-card">
+        <!-- Loading state (shown while verifying) -->
+        <div class="loading" id="loading-state">
+          <div class="spinner"></div>
+          <p>Confirming your subscription...</p>
+        </div>
+
+        <!-- Success state (shown after verification) -->
+        <div id="success-state" style="display: none">
+          <div class="check-icon">✓</div>
+          <h1>You're All Set! 🎉</h1>
+          <p class="subtitle">
+            Your dating game is about to level up. All premium features are now
+            unlocked — go make some real connections!
+          </p>
+
+          <div class="plan-details">
+            <div class="plan-name" id="plan-name">Loading plan...</div>
+            <ul class="plan-features">
+              <li>
+                <span class="feat-icon">✓</span> Unlimited AI reply suggestions
+              </li>
+              <li>
+                <span class="feat-icon">✓</span> All 8 personality modes
+                unlocked
+              </li>
+              <li><span class="feat-icon">✓</span> Ice breaker generator</li>
+              <li>
+                <span class="feat-icon">✓</span> Conversation coaching &
+                analysis
+              </li>
+              <li><span class="feat-icon">✓</span> Bio generator</li>
+              <li><span class="feat-icon">✓</span> Priority AI speed</li>
+            </ul>
+          </div>
+
+          <div class="btn-group">
+            <a href="dashboard.html" class="btn btn-primary">
+              💕 Go to Dashboard
+            </a>
+            <a href="index.html" class="btn btn-secondary"> ← Back to Home </a>
+          </div>
+
+          <p class="footer-note">
+            7-day free trial included • Cancel anytime • Receipt sent to your
+            email
+          </p>
+        </div>
+
+        <!-- Error state -->
+        <div id="error-state" style="display: none">
+          <div class="error-state">
+            <h2>⚠️ Something went wrong</h2>
+            <p id="error-message" style="margin-top: 12px; color: #94a3b8"></p>
+            <a
+              href="index.html#pricing"
+              class="btn btn-secondary"
+              style="margin-top: 20px"
+            >
+              Try Again
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ═══════════════════════════════════════
+      // Confetti effect
+      // ═══════════════════════════════════════
+      function createConfetti() {
+        const container = document.getElementById("confetti-container");
+        const colors = [
+          "#ec4899",
+          "#8b5cf6",
+          "#f59e0b",
+          "#10b981",
+          "#3b82f6",
+          "#ef4444",
+        ];
+        const shapes = ["circle", "square"];
+
+        for (let i = 0; i < 80; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = `confetti ${shapes[Math.floor(Math.random() * shapes.length)]}`;
+          confetti.style.left = Math.random() * 100 + "%";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = Math.random() * 8 + 4 + "px";
+          confetti.style.height = Math.random() * 8 + 4 + "px";
+          confetti.style.animationDelay = Math.random() * 2 + "s";
+          confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+          container.appendChild(confetti);
+        }
+
+        // Clean up after animation
+        setTimeout(() => (container.innerHTML = ""), 5000);
+      }
+
+      // ═══════════════════════════════════════
+      // Verify checkout session
+      // ═══════════════════════════════════════
+      async function verifyCheckout() {
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get("session_id");
+
+        const loadingEl = document.getElementById("loading-state");
+        const successEl = document.getElementById("success-state");
+        const errorEl = document.getElementById("error-state");
+
+        // If no session ID, just show success (could be a demo or manual nav)
+        if (!sessionId) {
+          loadingEl.style.display = "none";
+          successEl.style.display = "block";
+          document.getElementById("plan-name").textContent = "Your New Plan";
+          createConfetti();
+          return;
+        }
+
+        try {
+          // Save session ID for dashboard reference
+          localStorage.setItem("rizz_last_checkout", sessionId);
+
+          // Try to verify with backend (optional — Stripe webhooks handle the actual upgrade)
+          const token = localStorage.getItem("rizz_token");
+          if (token) {
+            const res = await fetch(
+              `${getApiUrl()}/payments/subscription-status`,
+              {
+                headers: { Authorization: `Bearer ${token}` },
+              },
+            );
+            const data = await res.json();
+
+            if (data.planName) {
+              document.getElementById("plan-name").textContent =
+                `🎉 ${data.planName} Activated`;
+            }
+          } else {
+            document.getElementById("plan-name").textContent =
+              "🎉 Rizz Pro Activated";
+          }
+
+          // Show success
+          loadingEl.style.display = "none";
+          successEl.style.display = "block";
+          createConfetti();
+        } catch (err) {
+          console.error("Verification error:", err);
+          // Still show success — the webhook will handle the actual upgrade
+          loadingEl.style.display = "none";
+          successEl.style.display = "block";
+          document.getElementById("plan-name").textContent =
+            "🎉 Subscription Confirmed";
+          createConfetti();
+        }
+      }
+
+      function getApiUrl() {
+        return localStorage.getItem("rizz_api_url") || "http://localhost:3000";
+      }
+
+      // Run on page load
+      verifyCheckout();
+    </script>
+  </body>
+</html>
