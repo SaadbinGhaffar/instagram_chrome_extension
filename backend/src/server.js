@@ -1,22 +1,18 @@
 /**
- * Rizz.AI - Backend Server (Dating Edition)
+ * Rizz.AI - Backend Server (Clerk + Stripe Edition)
  *
  * Your AI-powered dating conversation coach for Instagram DMs.
  * Helps shy & underconfident users craft perfect replies.
  *
- * Features:
- * - AI Reply Suggestions (8 dating personality modes)
- * - Ice Breaker Generator
- * - Conversation Coaching & Analysis
- * - Profile Bio Generator
- * - Confidence Tips
- * - User Authentication & Usage Tracking
- * - Stripe Payment Integration (ready)
+ * Auth:     Clerk (social logins, session management)
+ * Payments: Stripe (subscriptions, checkout, webhooks)
+ * AI:       Groq (fast LLM inference)
  */
 
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const { clerkMiddleware } = require("@clerk/express");
 const {
   generateReplyHandler,
   iceBreakersHandler,
@@ -32,7 +28,9 @@ const { errorHandler } = require("./middleware/errorHandler");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// ═══════════════════════════════════════
 // Middleware
+// ═══════════════════════════════════════
 app.use(
   cors({
     origin: "*",
@@ -41,9 +39,10 @@ app.use(
   }),
 );
 
-// ═══════════════════════════════════════
+// Clerk middleware — attaches auth info to every request
+app.use(clerkMiddleware());
+
 // Stripe webhook needs RAW body (must be before express.json())
-// ═══════════════════════════════════════
 app.use("/payments/webhook", express.raw({ type: "application/json" }));
 
 // JSON parsing for all other routes
@@ -56,23 +55,23 @@ app.get("/health", (req, res) => {
   res.json({
     status: "ok",
     app: "Rizz.AI — Dating Conversation Coach",
-    version: "3.0.0",
+    version: "3.1.0",
+    auth: "Clerk",
     features: [
       "reply-suggestions",
       "ice-breakers",
       "conversation-coach",
       "bio-generator",
       "confidence-tips",
-      "authentication",
-      "usage-tracking",
-      "payments",
+      "clerk-auth",
+      "stripe-payments",
     ],
     timestamp: new Date().toISOString(),
   });
 });
 
 // ═══════════════════════════════════════
-// AI Dating Features
+// AI Dating Features (public — no auth needed for extension)
 // ═══════════════════════════════════════
 app.post("/generate-reply", generateReplyHandler);
 app.post("/ice-breakers", iceBreakersHandler);
@@ -82,7 +81,7 @@ app.get("/tips", tipsHandler);
 app.get("/personalities", personalitiesHandler);
 
 // ═══════════════════════════════════════
-// Auth & Payments
+// Auth & Payments (protected by Clerk)
 // ═══════════════════════════════════════
 app.use("/auth", authRoutes);
 app.use("/payments", paymentRoutes);
@@ -148,7 +147,7 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log(`
 ╔═══════════════════════════════════════════════════════╗
-║          💕 Rizz.AI — Dating Coach v3.0.0            ║
+║          💕 Rizz.AI — Dating Coach v3.1.0            ║
 ╠═══════════════════════════════════════════════════════╣
 ║  🚀 Server: http://localhost:${PORT}                    ║
 ║                                                       ║
@@ -160,11 +159,13 @@ app.listen(PORT, () => {
 ║     GET  /tips             → Confidence tips          ║
 ║     GET  /personalities    → Available modes          ║
 ║                                                       ║
-║  👤 Auth:                                              ║
-║     POST /auth/signup      → Create account           ║
-║     POST /auth/login       → Sign in                  ║
+║  👤 Auth: Clerk (social logins + sessions)            ║
+║     GET  /auth/me          → User profile             ║
 ║                                                       ║
-║  💳 Payments ready for Stripe integration             ║
+║  💳 Payments: Stripe                                  ║
+║     POST /payments/create-checkout-session             ║
+║     POST /payments/webhook (Stripe events)             ║
+║     GET  /payments/subscription-status                 ║
 ╚═══════════════════════════════════════════════════════╝
   `);
 });

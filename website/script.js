@@ -1,12 +1,12 @@
-/**
- * Rizz.AI — Landing Page JavaScript
+﻿/**
+ * Rizz.AI â€” Landing Page JavaScript
  * Handles interactivity for the dating-focused landing page
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Mobile Menu Toggle
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const navLinks = document.querySelector(".nav-links");
 
@@ -25,9 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Navbar Scroll Effect
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const navbar = document.querySelector(".navbar");
   let lastScroll = 0;
 
@@ -47,9 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true },
   );
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Pricing Toggle (Monthly/Yearly)
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const billingToggle = document.getElementById("billingToggle");
   const toggleLabels = document.querySelectorAll(".toggle-label");
   const monthlyPrices = document.querySelectorAll(".monthly-price");
@@ -75,9 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // FAQ Accordion
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const faqItems = document.querySelectorAll(".faq-item");
 
   faqItems.forEach((item) => {
@@ -105,9 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Smooth Scroll for Anchor Links
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
@@ -124,9 +124,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Scroll Animations (Intersection Observer)
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const observerOptions = {
     threshold: 0.1,
     rootMargin: "0px 0px -50px 0px",
@@ -154,9 +154,9 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(el);
   });
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Phone Mockup Reply Click Animation
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const rizzOptions = document.querySelectorAll(".rizz-option");
 
   rizzOptions.forEach((option) => {
@@ -181,9 +181,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Typing Indicator Animation in Demo
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   const rizzPanel = document.querySelector(".rizz-panel");
   if (rizzPanel) {
     // Auto-show the panel with a slight delay for effect
@@ -209,23 +209,47 @@ document.addEventListener("DOMContentLoaded", () => {
     panelObserver.observe(rizzPanel);
   }
 
-  // ═══════════════════════════════════════
-  // Stripe Checkout Integration
-  // ═══════════════════════════════════════
-  const API_URL =
-    localStorage.getItem("rizz_api_url") || "http://localhost:3000";
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+  // Stripe Checkout Integration (Clerk-aware)
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+  const API_URL = localStorage.getItem("rizz_api_url") || "http://localhost:3000";
+  const CLERK_PUBLISHABLE_KEY = localStorage.getItem("rizz_clerk_key") || "pk_test_your_clerk_publishable_key";
 
+  // Initialize Clerk for auth-aware checkout
+  let clerkInstance = null;
+
+  async function loadClerk() {
+    return new Promise((resolve) => {
+      if (window.Clerk) {
+        const c = new window.Clerk(CLERK_PUBLISHABLE_KEY);
+        c.load().then(() => { clerkInstance = c; resolve(c); });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js";
+      script.crossOrigin = "anonymous";
+      script.onload = () => {
+        const c = new window.Clerk(CLERK_PUBLISHABLE_KEY);
+        c.load().then(() => { clerkInstance = c; resolve(c); });
+      };
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+
+  // Attach checkout handlers
   document.querySelectorAll(".checkout-btn").forEach((btn) => {
     btn.addEventListener("click", async (e) => {
       e.preventDefault();
 
       const plan = btn.dataset.plan;
-      const billing =
-        billingToggle && billingToggle.checked ? "yearly" : "monthly";
-      const token = localStorage.getItem("rizz_token");
+      const billing = billingToggle && billingToggle.checked ? "yearly" : "monthly";
 
-      // If not logged in, redirect to signup
-      if (!token) {
+      // Load Clerk and check auth
+      const clerk = clerkInstance || (await loadClerk());
+
+      if (!clerk || !clerk.user) {
+        // Not signed in â†’ redirect to signup with plan info
         window.location.href = `signup.html?plan=${plan}&billing=${billing}`;
         return;
       }
@@ -237,6 +261,9 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.style.opacity = "0.7";
 
       try {
+        // Get Clerk session token
+        const token = await clerk.session.getToken();
+
         const res = await fetch(`${API_URL}/payments/create-checkout-session`, {
           method: "POST",
           headers: {
@@ -287,13 +314,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modal.innerHTML =
       '<div style="background:#1a1225;border:1px solid rgba(255,255,255,0.1);border-radius:20px;max-width:500px;width:100%;padding:32px;color:#f1f5f9;font-family:Inter,sans-serif;max-height:80vh;overflow-y:auto">' +
-      '<div style="text-align:center;margin-bottom:20px"><div style="font-size:36px;margin-bottom:8px">💳</div>' +
+      '<div style="text-align:center;margin-bottom:20px"><div style="font-size:36px;margin-bottom:8px">ðŸ’³</div>' +
       '<h3 style="font-size:20px;font-weight:700;margin:0">Stripe Demo Mode</h3>' +
       '<p style="color:#94a3b8;font-size:14px;margin-top:8px">Stripe is not configured yet. Follow the steps in your .env file to enable real payments.</p></div>' +
       '<div style="background:rgba(139,92,246,0.08);border-radius:12px;padding:16px;margin-bottom:16px">' +
       '<ol style="margin:0;padding-left:20px;font-size:13px;line-height:2;color:#cbd5e1">' +
       "<li>Create a Stripe account at stripe.com</li>" +
-      "<li>Get API keys from Dashboard → Developers</li>" +
+      "<li>Get API keys from Dashboard â†’ Developers</li>" +
       "<li>Add STRIPE_SECRET_KEY to .env</li>" +
       "<li>Create products in Stripe Dashboard</li>" +
       "<li>Copy Price IDs to .env</li>" +
@@ -307,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
               return (
                 '<div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 12px;margin-bottom:4px;font-size:12px;color:#94a3b8"><strong style="color:#ec4899">' +
                 p.name +
-                "</strong> — " +
+                "</strong> â€” " +
                 p.price +
                 ' <code style="background:rgba(0,0,0,0.3);padding:1px 6px;border-radius:4px;font-size:11px">' +
                 p.envVar +
@@ -334,11 +361,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   // Console Easter Egg
-  // ═══════════════════════════════════════
+  // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   console.log(
-    "%c💕 Rizz.AI %c— Stop Overthinking, Start Connecting",
+    "%cðŸ’• Rizz.AI %câ€” Stop Overthinking, Start Connecting",
     "color: #ec4899; font-size: 20px; font-weight: bold;",
     "color: #8b5cf6; font-size: 14px;",
   );

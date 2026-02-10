@@ -1,21 +1,24 @@
 /**
- * Rizz.AI — Authentication Routes
- * Handles user signup, login, token management, and usage tracking
+ * Rizz.AI — Authentication Routes (Clerk Edition)
+ *
+ * Uses Clerk for user authentication and session management.
+ * This file handles:
+ * - User profile (fetched from Clerk)
+ * - Usage tracking (daily limits per plan)
+ * - Plan management (linked to Stripe subscriptions)
+ *
+ * Clerk handles all the actual auth (signup, login, social logins, sessions).
+ * We just verify the Clerk JWT on protected routes.
  */
 const express = require("express");
 const router = express.Router();
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const { v4: uuidv4 } = require("uuid");
+const { requireAuth, getAuth, clerkClient } = require("@clerk/express");
 
 // ═══════════════════════════════════════
 // In-memory stores (replace with DB in production)
 // ═══════════════════════════════════════
-const users = new Map();
-const usageTracker = new Map();
-
-const JWT_SECRET =
-  process.env.JWT_SECRET || "rizz-ai-secret-change-in-production";
+const userProfiles = new Map(); // clerkUserId → { plan, stripeCustomerId, ... }
+const usageTracker = new Map(); // clerkUserId → { date, count }
 
 // ═══════════════════════════════════════
 // Plan Configurations — Dating Edition
@@ -77,141 +80,86 @@ const PLANS = {
 };
 
 // ═══════════════════════════════════════
-// POST /auth/signup
+// Helper: Get or initialize user profile in our store
 // ═══════════════════════════════════════
-router.post("/signup", async (req, res, next) => {
-  try {
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password) {
-      return res
-        .status(400)
-        .json({ error: "Name, email, and password are required" });
-    }
-
-    if (password.length < 8) {
-      return res
-        .status(400)
-        .json({ error: "Password must be at least 8 characters" });
-    }
-
-    // Check if user exists
-    const existingUser = Array.from(users.values()).find(
-      (u) => u.email === email,
-    );
-    if (existingUser) {
-      return res
-        .status(400)
-        .json({ error: "An account with this email already exists" });
-    }
-
-    // Hash password
-    const hashedPassword = await bcrypt.hash(password, 12);
-
-    // Create user
-    const userId = uuidv4();
-    const user = {
-      id: userId,
-      name,
-      email,
-      password: hashedPassword,
+function getOrCreateProfile(clerkUserId) {
+  if (!userProfiles.has(clerkUserId)) {
+    userProfiles.set(clerkUserId, {
+      clerkUserId,
       plan: "free",
       stripeCustomerId: null,
       stripeSubscriptionId: null,
+      subscriptionStatus: null,
+      cancelAtPeriodEnd: false,
       createdAt: new Date().toISOString(),
-      trialEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-    };
-
-    users.set(userId, user);
-
-    // Initialize usage tracking
-    usageTracker.set(userId, { date: new Date().toDateString(), count: 0 });
-
-    // Generate JWT
-    const token = jwt.sign({ userId: user.id, email: user.email }, JWT_SECRET, {
-      expiresIn: "30d",
     });
-
-    const { password: _, ...safeUser } = user;
-    res.status(201).json({
-      message: "Welcome to Rizz.AI! 💕",
-      token,
-      user: safeUser,
-    });
-  } catch (error) {
-    next(error);
   }
-});
-
-// ═══════════════════════════════════════
-// POST /auth/login
-// ═══════════════════════════════════════
-router.post("/login", async (req, res, next) => {
-  try {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-      return res.status(400).json({ error: "Email and password are required" });
-    }
-
-    const user = Array.from(users.values()).find((u) => u.email === email);
-    if (!user) {
-      return res.status(401).json({ error: "Invalid email or password" });
-    }
-
-    const isValidPassword = await bcrypt.compare(password, user.password);
-    if (!isValidPassword) {
-      return res.status(401).json({ error: "Invalid email or password" });
-    }
-
-    const token = jwt.sign({ userId: user.id, email: user.email }, JWT_SECRET, {
-      expiresIn: "30d",
-    });
-
-    const { password: _, ...safeUser } = user;
-    res.json({ message: "Welcome back! 💕", token, user: safeUser });
-  } catch (error) {
-    next(error);
-  }
-});
+  return userProfiles.get(clerkUserId);
+}
 
 // ═══════════════════════════════════════
 // GET /auth/me — Current user profile
+// Protected by Clerk requireAuth()
 // ═══════════════════════════════════════
-router.get("/me", authenticateToken, (req, res) => {
-  const { password: _, ...safeUser } = req.user;
+router.get("/me", requireAuth(), async (req, res) => {
+  try {
+    const { userId } = getAuth(req);
 
-  const usage = usageTracker.get(req.user.id) || {
-    date: new Date().toDateString(),
-    count: 0,
-  };
-  const plan = PLANS[req.user.plan] || PLANS.free;
+    // Get Clerk user info
+    const clerkUser = await clerkClient.users.getUser(userId);
 
-  res.json({
-    user: safeUser,
-    usage: {
-      today: usage.count,
-      limit: plan.dailyLimit === Infinity ? "unlimited" : plan.dailyLimit,
-      remaining:
-        plan.dailyLimit === Infinity
-          ? "unlimited"
-          : Math.max(0, plan.dailyLimit - usage.count),
-    },
-    plan: {
-      id: req.user.plan,
-      name: plan.name,
-      personalities: plan.personalities,
-      features: plan.features,
-    },
-  });
+    // Get or create our internal profile
+    const profile = getOrCreateProfile(userId);
+
+    // Get usage
+    const usage = usageTracker.get(userId) || {
+      date: new Date().toDateString(),
+      count: 0,
+    };
+    const plan = PLANS[profile.plan] || PLANS.free;
+
+    res.json({
+      user: {
+        id: userId,
+        name:
+          `${clerkUser.firstName || ""} ${clerkUser.lastName || ""}`.trim() ||
+          "Rizz User",
+        email: clerkUser.emailAddresses?.[0]?.emailAddress || null,
+        imageUrl: clerkUser.imageUrl || null,
+        plan: profile.plan,
+        stripeCustomerId: profile.stripeCustomerId,
+        subscriptionStatus: profile.subscriptionStatus,
+        cancelAtPeriodEnd: profile.cancelAtPeriodEnd,
+        createdAt: profile.createdAt,
+      },
+      usage: {
+        today: usage.count,
+        limit: plan.dailyLimit === Infinity ? "unlimited" : plan.dailyLimit,
+        remaining:
+          plan.dailyLimit === Infinity
+            ? "unlimited"
+            : Math.max(0, plan.dailyLimit - usage.count),
+      },
+      plan: {
+        id: profile.plan,
+        name: plan.name,
+        personalities: plan.personalities,
+        features: plan.features,
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching user:", error.message);
+    res.status(500).json({ error: "Could not fetch user profile" });
+  }
 });
 
 // ═══════════════════════════════════════
-// POST /auth/check-usage
+// POST /auth/check-usage — Can user make a request?
 // ═══════════════════════════════════════
-router.post("/check-usage", authenticateToken, (req, res) => {
-  const userId = req.user.id;
-  const plan = PLANS[req.user.plan] || PLANS.free;
+router.post("/check-usage", requireAuth(), (req, res) => {
+  const { userId } = getAuth(req);
+  const profile = getOrCreateProfile(userId);
+  const plan = PLANS[profile.plan] || PLANS.free;
   const today = new Date().toDateString();
 
   let usage = usageTracker.get(userId);
@@ -230,15 +178,15 @@ router.post("/check-usage", authenticateToken, (req, res) => {
           ? "unlimited"
           : Math.max(0, plan.dailyLimit - usage.count),
     },
-    plan: req.user.plan,
+    plan: profile.plan,
   });
 });
 
 // ═══════════════════════════════════════
-// POST /auth/increment-usage
+// POST /auth/increment-usage — Increment usage after request
 // ═══════════════════════════════════════
-router.post("/increment-usage", authenticateToken, (req, res) => {
-  const userId = req.user.id;
+router.post("/increment-usage", requireAuth(), (req, res) => {
+  const { userId } = getAuth(req);
   const today = new Date().toDateString();
 
   let usage = usageTracker.get(userId);
@@ -253,34 +201,10 @@ router.post("/increment-usage", authenticateToken, (req, res) => {
 });
 
 // ═══════════════════════════════════════
-// JWT Middleware
+// Exports
 // ═══════════════════════════════════════
-function authenticateToken(req, res, next) {
-  const authHeader = req.headers.authorization;
-  const token = authHeader && authHeader.split(" ")[1];
-
-  if (!token) {
-    return res.status(401).json({ error: "Authentication required" });
-  }
-
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    const user = users.get(decoded.userId);
-
-    if (!user) {
-      return res.status(401).json({ error: "User not found" });
-    }
-
-    req.user = user;
-    next();
-  } catch (error) {
-    return res.status(403).json({ error: "Invalid or expired token" });
-  }
-}
-
-// Export router, middleware, and shared stores
 module.exports = router;
-module.exports.authenticateToken = authenticateToken;
-module.exports.users = users;
+module.exports.userProfiles = userProfiles;
 module.exports.usageTracker = usageTracker;
 module.exports.PLANS = PLANS;
+module.exports.getOrCreateProfile = getOrCreateProfile;

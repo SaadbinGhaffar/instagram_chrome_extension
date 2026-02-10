@@ -1,16 +1,12 @@
 /**
- * Rizz.AI — Stripe Payment Routes
+ * Rizz.AI — Stripe Payment Routes (Clerk Edition)
  *
- * Full Stripe integration for:
- * - Checkout sessions (subscribe to Pro/Ultimate)
- * - Webhooks (handle subscription lifecycle events)
- * - Customer portal (manage billing)
- * - Subscription status
- *
- * Supports both TEST mode and LIVE mode via .env configuration.
+ * Uses Clerk's requireAuth() for authentication.
+ * Links Stripe customers to Clerk user IDs.
  */
 const express = require("express");
 const router = express.Router();
+const { requireAuth, getAuth, clerkClient } = require("@clerk/express");
 
 // ═══════════════════════════════════════
 // Stripe Initialization
@@ -36,11 +32,11 @@ if (
   );
 }
 
-// Import shared auth utilities
-const { authenticateToken, users } = require("./auth");
+// Import user profile store from auth
+const { userProfiles, getOrCreateProfile } = require("./auth");
 
 // ═══════════════════════════════════════
-// Price ID mapping (set in Stripe Dashboard → Products)
+// Price ID mapping
 // ═══════════════════════════════════════
 const PRICE_IDS = {
   pro_monthly: process.env.STRIPE_PRO_MONTHLY_PRICE_ID,
@@ -49,25 +45,14 @@ const PRICE_IDS = {
   ultimate_yearly: process.env.STRIPE_ULTIMATE_YEARLY_PRICE_ID,
 };
 
-// Reverse lookup: price ID → plan name
-function getPlanFromPriceId(priceId) {
-  for (const [key, id] of Object.entries(PRICE_IDS)) {
-    if (id === priceId) {
-      return key.startsWith("pro") ? "pro" : "ultimate";
-    }
-  }
-  return "free";
-}
-
 // ═══════════════════════════════════════
 // POST /payments/create-checkout-session
-// Create a Stripe Checkout session for subscription
 // ═══════════════════════════════════════
-router.post("/create-checkout-session", authenticateToken, async (req, res) => {
+router.post("/create-checkout-session", requireAuth(), async (req, res) => {
   try {
+    const { userId } = getAuth(req);
     const { plan = "pro", billing = "monthly" } = req.body;
 
-    // Validate plan
     if (!["pro", "ultimate"].includes(plan)) {
       return res
         .status(400)
@@ -82,7 +67,7 @@ router.post("/create-checkout-session", authenticateToken, async (req, res) => {
     const priceKey = `${plan}_${billing}`;
     const priceId = PRICE_IDS[priceKey];
 
-    // ── Demo mode (no Stripe key configured) ──
+    // ── Demo mode ──
     if (!stripe) {
       return res.json({
         mode: "demo",
@@ -132,38 +117,32 @@ router.post("/create-checkout-session", authenticateToken, async (req, res) => {
       });
     }
 
+    // Get Clerk user info for Stripe customer
+    const clerkUser = await clerkClient.users.getUser(userId);
+    const profile = getOrCreateProfile(userId);
+
     // Get or create Stripe customer
-    let customerId = req.user.stripeCustomerId;
+    let customerId = profile.stripeCustomerId;
 
     if (!customerId) {
       const customer = await stripe.customers.create({
-        email: req.user.email,
-        name: req.user.name,
+        email: clerkUser.emailAddresses?.[0]?.emailAddress,
+        name: `${clerkUser.firstName || ""} ${clerkUser.lastName || ""}`.trim(),
         metadata: {
-          userId: req.user.id,
+          clerkUserId: userId,
           app: "rizz-ai",
         },
       });
       customerId = customer.id;
-
-      // Save Stripe customer ID to user
-      const user = users.get(req.user.id);
-      if (user) {
-        user.stripeCustomerId = customerId;
-        users.set(req.user.id, user);
-      }
+      profile.stripeCustomerId = customerId;
+      userProfiles.set(userId, profile);
     }
 
     // Create Checkout Session
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       payment_method_types: ["card"],
-      line_items: [
-        {
-          price: priceId,
-          quantity: 1,
-        },
-      ],
+      line_items: [{ price: priceId, quantity: 1 }],
       mode: "subscription",
       success_url: `${FRONTEND_URL}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${FRONTEND_URL}/index.html#pricing`,
@@ -171,22 +150,12 @@ router.post("/create-checkout-session", authenticateToken, async (req, res) => {
       billing_address_collection: "auto",
       subscription_data: {
         trial_period_days: 7,
-        metadata: {
-          userId: req.user.id,
-          plan: plan,
-        },
+        metadata: { clerkUserId: userId, plan },
       },
-      metadata: {
-        userId: req.user.id,
-        plan: plan,
-        billing: billing,
-      },
+      metadata: { clerkUserId: userId, plan, billing },
     });
 
-    res.json({
-      checkoutUrl: session.url,
-      sessionId: session.id,
-    });
+    res.json({ checkoutUrl: session.url, sessionId: session.id });
   } catch (error) {
     console.error("Checkout error:", error.message);
     res.status(500).json({ error: "Failed to create checkout session" });
@@ -195,8 +164,7 @@ router.post("/create-checkout-session", authenticateToken, async (req, res) => {
 
 // ═══════════════════════════════════════
 // POST /payments/webhook
-// Handle Stripe webhook events
-// NOTE: This route needs raw body (configured in server.js)
+// Handle Stripe webhook events (no auth — Stripe sends these)
 // ═══════════════════════════════════════
 router.post("/webhook", async (req, res) => {
   if (!stripe) {
@@ -207,7 +175,6 @@ router.post("/webhook", async (req, res) => {
   let event;
 
   try {
-    // Verify webhook signature
     if (STRIPE_WEBHOOK_SECRET) {
       event = stripe.webhooks.constructEvent(
         req.body,
@@ -215,9 +182,8 @@ router.post("/webhook", async (req, res) => {
         STRIPE_WEBHOOK_SECRET,
       );
     } else {
-      // Without webhook secret, parse body directly (not recommended for production)
       console.warn(
-        "⚠️  No STRIPE_WEBHOOK_SECRET set — skipping signature verification",
+        "⚠️  No STRIPE_WEBHOOK_SECRET — skipping signature verification",
       );
       event = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
     }
@@ -228,32 +194,28 @@ router.post("/webhook", async (req, res) => {
 
   console.log(`📦 Stripe event: ${event.type}`);
 
-  // Handle the event
   try {
     switch (event.type) {
       case "checkout.session.completed":
         await handleCheckoutComplete(event.data.object);
         break;
-
       case "customer.subscription.created":
       case "customer.subscription.updated":
         await handleSubscriptionUpdate(event.data.object);
         break;
-
       case "customer.subscription.deleted":
         await handleSubscriptionCancelled(event.data.object);
         break;
-
       case "invoice.payment_succeeded":
-        await handlePaymentSuccess(event.data.object);
+        console.log(
+          `💰 Payment succeeded: $${(event.data.object.amount_paid / 100).toFixed(2)}`,
+        );
         break;
-
       case "invoice.payment_failed":
         await handlePaymentFailed(event.data.object);
         break;
-
       default:
-        console.log(`Unhandled event type: ${event.type}`);
+        console.log(`Unhandled event: ${event.type}`);
     }
   } catch (err) {
     console.error(`Error handling ${event.type}:`, err.message);
@@ -262,91 +224,63 @@ router.post("/webhook", async (req, res) => {
   res.json({ received: true });
 });
 
-// ═══════════════════════════════════════
-// Webhook Event Handlers
-// ═══════════════════════════════════════
+// ── Webhook Handlers ──
 
 async function handleCheckoutComplete(session) {
-  const userId = session.metadata?.userId;
+  const clerkUserId = session.metadata?.clerkUserId;
   const plan = session.metadata?.plan || "pro";
 
-  console.log(`✅ Checkout complete for user ${userId}, plan: ${plan}`);
+  console.log(`✅ Checkout complete: user=${clerkUserId}, plan=${plan}`);
 
-  if (userId) {
-    const user = users.get(userId);
-    if (user) {
-      user.plan = plan;
-      user.stripeSubscriptionId = session.subscription;
-      user.stripeCustomerId = session.customer;
-      user.upgradedAt = new Date().toISOString();
-      users.set(userId, user);
-      console.log(`🎉 User ${userId} upgraded to ${plan}`);
-    }
+  if (clerkUserId) {
+    const profile = getOrCreateProfile(clerkUserId);
+    profile.plan = plan;
+    profile.stripeSubscriptionId = session.subscription;
+    profile.stripeCustomerId = session.customer;
+    profile.subscriptionStatus = "active";
+    profile.upgradedAt = new Date().toISOString();
+    userProfiles.set(clerkUserId, profile);
+    console.log(`🎉 User ${clerkUserId} upgraded to ${plan}`);
   }
 }
 
 async function handleSubscriptionUpdate(subscription) {
-  const userId = subscription.metadata?.userId;
+  const clerkUserId = subscription.metadata?.clerkUserId;
   const status = subscription.status;
 
-  console.log(`🔄 Subscription update: ${subscription.id}, status: ${status}`);
+  if (clerkUserId) {
+    const profile = getOrCreateProfile(clerkUserId);
+    profile.subscriptionStatus = status;
+    profile.cancelAtPeriodEnd = subscription.cancel_at_period_end;
 
-  if (userId) {
-    const user = users.get(userId);
-    if (user) {
-      if (status === "active" || status === "trialing") {
-        // Keep current plan
-        user.subscriptionStatus = status;
-      } else if (status === "past_due") {
-        user.subscriptionStatus = "past_due";
-        // Grace period — still allow access
-      } else if (status === "canceled" || status === "unpaid") {
-        user.plan = "free";
-        user.stripeSubscriptionId = null;
-        user.subscriptionStatus = "canceled";
-      }
-      user.cancelAtPeriodEnd = subscription.cancel_at_period_end;
-      users.set(userId, user);
+    if (status === "canceled" || status === "unpaid") {
+      profile.plan = "free";
+      profile.stripeSubscriptionId = null;
     }
+    userProfiles.set(clerkUserId, profile);
   }
 }
 
 async function handleSubscriptionCancelled(subscription) {
-  const userId = subscription.metadata?.userId;
+  const clerkUserId = subscription.metadata?.clerkUserId;
 
-  console.log(`❌ Subscription cancelled: ${subscription.id}`);
-
-  if (userId) {
-    const user = users.get(userId);
-    if (user) {
-      user.plan = "free";
-      user.stripeSubscriptionId = null;
-      user.subscriptionStatus = "canceled";
-      user.cancelledAt = new Date().toISOString();
-      users.set(userId, user);
-      console.log(`👤 User ${userId} downgraded to free`);
-    }
+  if (clerkUserId) {
+    const profile = getOrCreateProfile(clerkUserId);
+    profile.plan = "free";
+    profile.stripeSubscriptionId = null;
+    profile.subscriptionStatus = "canceled";
+    userProfiles.set(clerkUserId, profile);
+    console.log(`❌ User ${clerkUserId} downgraded to free`);
   }
-}
-
-async function handlePaymentSuccess(invoice) {
-  console.log(
-    `💰 Payment succeeded: ${invoice.id}, amount: $${(invoice.amount_paid / 100).toFixed(2)}`,
-  );
 }
 
 async function handlePaymentFailed(invoice) {
   const customerId = invoice.customer;
-  console.log(`⚠️  Payment failed for customer ${customerId}: ${invoice.id}`);
-
-  // Find user by Stripe customer ID
-  for (const [userId, user] of users.entries()) {
-    if (user.stripeCustomerId === customerId) {
-      user.subscriptionStatus = "payment_failed";
-      users.set(userId, user);
-      console.log(
-        `⚠️  User ${userId} payment failed — still has access during grace period`,
-      );
+  for (const [userId, profile] of userProfiles.entries()) {
+    if (profile.stripeCustomerId === customerId) {
+      profile.subscriptionStatus = "payment_failed";
+      userProfiles.set(userId, profile);
+      console.log(`⚠️  Payment failed for user ${userId}`);
       break;
     }
   }
@@ -354,20 +288,21 @@ async function handlePaymentFailed(invoice) {
 
 // ═══════════════════════════════════════
 // POST /payments/create-portal-session
-// Let users manage their subscription (upgrade, cancel, update payment)
 // ═══════════════════════════════════════
-router.post("/create-portal-session", authenticateToken, async (req, res) => {
+router.post("/create-portal-session", requireAuth(), async (req, res) => {
   try {
+    const { userId } = getAuth(req);
+    const profile = getOrCreateProfile(userId);
+
     if (!stripe) {
       return res.json({
         mode: "demo",
-        message:
-          "Stripe not configured. In production, this would open the Stripe Customer Portal.",
+        message: "Stripe not configured.",
         portalUrl: null,
       });
     }
 
-    if (!req.user.stripeCustomerId) {
+    if (!profile.stripeCustomerId) {
       return res
         .status(400)
         .json({
@@ -376,7 +311,7 @@ router.post("/create-portal-session", authenticateToken, async (req, res) => {
     }
 
     const session = await stripe.billingPortal.sessions.create({
-      customer: req.user.stripeCustomerId,
+      customer: profile.stripeCustomerId,
       return_url: `${FRONTEND_URL}/dashboard.html`,
     });
 
@@ -389,41 +324,38 @@ router.post("/create-portal-session", authenticateToken, async (req, res) => {
 
 // ═══════════════════════════════════════
 // GET /payments/subscription-status
-// Get current subscription details
 // ═══════════════════════════════════════
-router.get("/subscription-status", authenticateToken, async (req, res) => {
+router.get("/subscription-status", requireAuth(), async (req, res) => {
   try {
-    const user = req.user;
+    const { userId } = getAuth(req);
+    const profile = getOrCreateProfile(userId);
 
-    // No subscription
-    if (!user.stripeSubscriptionId || !stripe) {
+    if (!profile.stripeSubscriptionId || !stripe) {
       return res.json({
-        status: user.plan === "free" ? "no_subscription" : "active",
-        plan: user.plan,
+        status: profile.plan === "free" ? "no_subscription" : "active",
+        plan: profile.plan,
         planName:
-          user.plan === "pro"
+          profile.plan === "pro"
             ? "Rizz Pro"
-            : user.plan === "ultimate"
+            : profile.plan === "ultimate"
               ? "Rizz Ultimate"
               : "Starter",
         nextBillingDate: null,
         cancelAtPeriodEnd: false,
-        trialEnd: user.trialEndsAt || null,
       });
     }
 
-    // Fetch from Stripe
     const subscription = await stripe.subscriptions.retrieve(
-      user.stripeSubscriptionId,
+      profile.stripeSubscriptionId,
     );
 
     res.json({
       status: subscription.status,
-      plan: user.plan,
+      plan: profile.plan,
       planName:
-        user.plan === "pro"
+        profile.plan === "pro"
           ? "Rizz Pro"
-          : user.plan === "ultimate"
+          : profile.plan === "ultimate"
             ? "Rizz Ultimate"
             : "Starter",
       currentPeriodEnd: new Date(
@@ -440,49 +372,40 @@ router.get("/subscription-status", authenticateToken, async (req, res) => {
       interval: subscription.items.data[0]?.price?.recurring?.interval || null,
     });
   } catch (error) {
-    console.error("Subscription status error:", error.message);
+    console.error("Status error:", error.message);
     res.status(500).json({ error: "Could not fetch subscription status" });
   }
 });
 
 // ═══════════════════════════════════════
 // POST /payments/cancel
-// Cancel subscription at end of billing period
 // ═══════════════════════════════════════
-router.post("/cancel", authenticateToken, async (req, res) => {
+router.post("/cancel", requireAuth(), async (req, res) => {
   try {
-    if (!stripe) {
-      return res.json({
-        mode: "demo",
-        message: "Subscription would be cancelled at end of billing period.",
-      });
-    }
+    const { userId } = getAuth(req);
+    const profile = getOrCreateProfile(userId);
 
-    if (!req.user.stripeSubscriptionId) {
+    if (!stripe)
+      return res.json({ mode: "demo", message: "Would cancel subscription." });
+    if (!profile.stripeSubscriptionId) {
       return res
         .status(400)
         .json({ error: "No active subscription to cancel." });
     }
 
-    // Cancel at period end (user keeps access until billing period ends)
     const subscription = await stripe.subscriptions.update(
-      req.user.stripeSubscriptionId,
+      profile.stripeSubscriptionId,
       {
         cancel_at_period_end: true,
       },
     );
 
-    const user = users.get(req.user.id);
-    if (user) {
-      user.cancelAtPeriodEnd = true;
-      users.set(req.user.id, user);
-    }
+    profile.cancelAtPeriodEnd = true;
+    userProfiles.set(userId, profile);
 
     res.json({
-      message:
-        "Your subscription will be cancelled at the end of the current billing period.",
+      message: "Subscription will be cancelled at end of billing period.",
       cancelAt: new Date(subscription.current_period_end * 1000).toISOString(),
-      status: "cancel_scheduled",
     });
   } catch (error) {
     console.error("Cancel error:", error.message);
@@ -492,38 +415,26 @@ router.post("/cancel", authenticateToken, async (req, res) => {
 
 // ═══════════════════════════════════════
 // POST /payments/resume
-// Resume a cancelled subscription before period ends
 // ═══════════════════════════════════════
-router.post("/resume", authenticateToken, async (req, res) => {
+router.post("/resume", requireAuth(), async (req, res) => {
   try {
-    if (!stripe) {
-      return res.json({
-        mode: "demo",
-        message: "Subscription would be resumed.",
-      });
-    }
+    const { userId } = getAuth(req);
+    const profile = getOrCreateProfile(userId);
 
-    if (!req.user.stripeSubscriptionId) {
+    if (!stripe)
+      return res.json({ mode: "demo", message: "Would resume subscription." });
+    if (!profile.stripeSubscriptionId) {
       return res.status(400).json({ error: "No subscription to resume." });
     }
 
-    const subscription = await stripe.subscriptions.update(
-      req.user.stripeSubscriptionId,
-      {
-        cancel_at_period_end: false,
-      },
-    );
-
-    const user = users.get(req.user.id);
-    if (user) {
-      user.cancelAtPeriodEnd = false;
-      users.set(req.user.id, user);
-    }
-
-    res.json({
-      message: "Your subscription has been resumed! 💕",
-      status: subscription.status,
+    await stripe.subscriptions.update(profile.stripeSubscriptionId, {
+      cancel_at_period_end: false,
     });
+
+    profile.cancelAtPeriodEnd = false;
+    userProfiles.set(userId, profile);
+
+    res.json({ message: "Subscription resumed! 💕" });
   } catch (error) {
     console.error("Resume error:", error.message);
     res.status(500).json({ error: "Could not resume subscription" });
