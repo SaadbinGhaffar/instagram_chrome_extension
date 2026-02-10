@@ -1,20 +1,30 @@
 /**
- * Instagram AI Copilot - Backend Server
+ * Rizz.AI - Backend Server (Dating Edition)
  *
- * This server handles AI reply generation requests from the Chrome extension.
- * It uses Groq API with llama3 model for generating conversational replies.
+ * Your AI-powered dating conversation coach for Instagram DMs.
+ * Helps shy & underconfident users craft perfect replies.
  *
  * Features:
- * - AI Reply Generation
- * - User Authentication (JWT)
- * - Usage Tracking & Rate Limiting
+ * - AI Reply Suggestions (8 dating personality modes)
+ * - Ice Breaker Generator
+ * - Conversation Coaching & Analysis
+ * - Profile Bio Generator
+ * - Confidence Tips
+ * - User Authentication & Usage Tracking
  * - Stripe Payment Integration (ready)
  */
 
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const { generateReplyHandler } = require("./routes/generateReply");
+const {
+  generateReplyHandler,
+  iceBreakersHandler,
+  coachHandler,
+  bioHandler,
+  tipsHandler,
+  personalitiesHandler,
+} = require("./routes/generateReply");
 const authRoutes = require("./routes/auth");
 const paymentRoutes = require("./routes/payments");
 const { errorHandler } = require("./middleware/errorHandler");
@@ -25,71 +35,101 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(
   cors({
-    origin: "*", // Allow all origins for extension compatibility
+    origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json());
 
-// Health check endpoint
+// ═══════════════════════════════════════
+// Health Check
+// ═══════════════════════════════════════
 app.get("/health", (req, res) => {
   res.json({
     status: "ok",
-    message: "Instagram AI Copilot API is running",
-    version: "2.0.0",
-    features: ["ai-replies", "authentication", "usage-tracking", "payments"],
+    app: "Rizz.AI — Dating Conversation Coach",
+    version: "3.0.0",
+    features: [
+      "reply-suggestions",
+      "ice-breakers",
+      "conversation-coach",
+      "bio-generator",
+      "confidence-tips",
+      "authentication",
+      "usage-tracking",
+      "payments",
+    ],
     timestamp: new Date().toISOString(),
   });
 });
 
-// API Routes
+// ═══════════════════════════════════════
+// AI Dating Features
+// ═══════════════════════════════════════
 app.post("/generate-reply", generateReplyHandler);
+app.post("/ice-breakers", iceBreakersHandler);
+app.post("/coach", coachHandler);
+app.post("/generate-bio", bioHandler);
+app.get("/tips", tipsHandler);
+app.get("/personalities", personalitiesHandler);
+
+// ═══════════════════════════════════════
+// Auth & Payments
+// ═══════════════════════════════════════
 app.use("/auth", authRoutes);
 app.use("/payments", paymentRoutes);
 
-// Pricing info endpoint (public)
+// ═══════════════════════════════════════
+// Pricing Info (public)
+// ═══════════════════════════════════════
 app.get("/pricing", (req, res) => {
   res.json({
     plans: {
       free: {
-        name: "Free",
+        name: "Starter",
         price: 0,
+        tagline: "Dip your toes in",
         features: [
-          "5 AI suggestions per day",
-          "3 personality modes",
-          "Basic context analysis",
+          "5 AI reply suggestions per day",
+          "3 personality modes (Warm Up, Smooth, Chill)",
+          "Confidence tips",
+          "Basic conversation analysis",
         ],
       },
       pro: {
-        name: "Pro",
+        name: "Rizz Pro",
         monthlyPrice: 9,
         yearlyPrice: 5,
+        tagline: "Level up your dating game",
         features: [
-          "Unlimited AI suggestions",
-          "All 7 personality modes",
-          "Advanced context analysis",
+          "Unlimited AI reply suggestions",
+          "All 8 personality modes including Rizz & Flirty",
+          "Ice breaker generator",
+          "Full conversation coaching",
+          "Profile bio generator",
           "Priority support",
-          "Early access to new features",
         ],
       },
-      business: {
-        name: "Business",
-        monthlyPrice: 29,
-        yearlyPrice: 19,
+      ultimate: {
+        name: "Rizz Ultimate",
+        monthlyPrice: 19,
+        yearlyPrice: 12,
+        tagline: "Main character energy",
         features: [
           "Everything in Pro",
-          "Up to 5 team members",
           "Custom personality training",
-          "Analytics dashboard",
-          "Dedicated support",
+          "Advanced conversation analytics",
+          "Red/green flag detection",
+          "Multi-platform support (coming soon)",
+          "1-on-1 dating coach sessions (coming soon)",
         ],
       },
     },
   });
 });
 
-// Error handling middleware
+// Error handling
 app.use(errorHandler);
 
 // 404 handler
@@ -101,19 +141,23 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log(`
 ╔═══════════════════════════════════════════════════════╗
-║       Instagram AI Copilot Backend v2.0.0             ║
+║          💕 Rizz.AI — Dating Coach v3.0.0            ║
 ╠═══════════════════════════════════════════════════════╣
-║  🚀 Server running on http://localhost:${PORT}           ║
+║  🚀 Server: http://localhost:${PORT}                    ║
 ║                                                       ║
-║  📡 Endpoints:                                        ║
-║     GET  /health          - Health check              ║
-║     POST /generate-reply  - Generate AI replies       ║
-║     POST /auth/signup     - Create account            ║
-║     POST /auth/login      - User login                ║
-║     GET  /auth/me         - Get user profile          ║
-║     GET  /pricing         - Get pricing info          ║
+║  🤖 AI Endpoints:                                     ║
+║     POST /generate-reply   → Reply suggestions        ║
+║     POST /ice-breakers     → First message ideas      ║
+║     POST /coach            → Conversation analysis    ║
+║     POST /generate-bio     → Profile bio generator    ║
+║     GET  /tips             → Confidence tips          ║
+║     GET  /personalities    → Available modes          ║
 ║                                                       ║
-║  💳 Payment endpoints ready for Stripe integration   ║
+║  👤 Auth:                                              ║
+║     POST /auth/signup      → Create account           ║
+║     POST /auth/login       → Sign in                  ║
+║                                                       ║
+║  💳 Payments ready for Stripe integration             ║
 ╚═══════════════════════════════════════════════════════╝
   `);
 });

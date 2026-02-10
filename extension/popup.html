@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Instagram AI Copilot</title>
+    <title>Rizz.AI — Dating Coach</title>
     <style>
       :root {
-        --primary: #6366f1;
-        --primary-hover: #4f46e5;
-        --primary-light: rgba(99, 102, 241, 0.1);
+        --primary: #ec4899;
+        --primary-hover: #db2777;
+        --primary-light: rgba(236, 72, 153, 0.1);
+        --accent: #8b5cf6;
         --text: #1a1a2e;
         --text-light: #64748b;
         --bg: #ffffff;
-        --bg-secondary: #f8fafc;
+        --bg-secondary: #faf5ff;
         --border: #e2e8f0;
         --success: #10b981;
         --error: #ef4444;
@@ -27,37 +28,74 @@
 
       body {
         width: 340px;
-        min-height: 480px;
+        min-height: 500px;
         font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-          Arial, sans-serif;
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
         background: var(--bg);
         color: var(--text);
       }
 
+      /* Header */
       .header {
-        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
         padding: 20px;
         text-align: center;
         color: white;
+        position: relative;
+        overflow: hidden;
       }
-
+      .header::before {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        top: -80px;
+        right: -60px;
+      }
       .header h1 {
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 4px;
+        font-size: 20px;
+        font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
+        position: relative;
       }
-
       .header p {
         font-size: 12px;
         opacity: 0.9;
+        position: relative;
       }
 
-      /* User Status Banner */
+      /* Confidence Tip Banner */
+      .tip-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 16px;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border-bottom: 1px solid #fde68a;
+        font-size: 12px;
+        color: #92400e;
+        line-height: 1.5;
+      }
+      .tip-banner .tip-emoji {
+        font-size: 16px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .tip-banner strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* User Banner */
       .user-banner {
         display: flex;
         align-items: center;
@@ -66,17 +104,15 @@
         background: var(--bg-secondary);
         border-bottom: 1px solid var(--border);
       }
-
       .user-info {
         display: flex;
         align-items: center;
         gap: 10px;
       }
-
       .user-avatar {
         width: 32px;
         height: 32px;
-        background: linear-gradient(135deg, var(--primary), #8b5cf6);
+        background: linear-gradient(135deg, var(--primary), var(--accent));
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -85,22 +121,14 @@
         font-weight: 600;
         font-size: 14px;
       }
-
-      .user-details {
-        display: flex;
-        flex-direction: column;
-      }
-
       .user-name {
         font-size: 13px;
         font-weight: 600;
       }
-
       .user-plan {
         font-size: 11px;
         color: var(--text-light);
       }
-
       .user-plan.pro {
         color: var(--primary);
         font-weight: 600;
@@ -108,47 +136,38 @@
 
       /* Usage Tracker */
       .usage-tracker {
-        padding: 16px;
+        padding: 14px 16px;
         background: var(--bg-secondary);
         border-bottom: 1px solid var(--border);
       }
-
       .usage-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
         margin-bottom: 8px;
       }
-
       .usage-title {
         font-size: 12px;
         font-weight: 600;
-        color: var(--text);
       }
-
       .usage-count {
         font-size: 12px;
         color: var(--text-light);
       }
-
       .usage-bar {
         height: 6px;
         background: var(--border);
         border-radius: 3px;
         overflow: hidden;
       }
-
       .usage-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--primary), #8b5cf6);
         border-radius: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
         transition: width 0.3s ease;
       }
-
       .usage-fill.warning {
         background: var(--warning);
       }
-
       .usage-fill.full {
         background: var(--error);
       }
@@ -156,26 +175,22 @@
       /* Upgrade Banner */
       .upgrade-banner {
         padding: 16px;
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        background: linear-gradient(135deg, #0f172a, #1e1b4b);
         color: white;
         display: none;
       }
-
       .upgrade-banner.show {
         display: block;
       }
-
       .upgrade-banner h3 {
         font-size: 14px;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
-
       .upgrade-banner p {
         font-size: 12px;
         opacity: 0.8;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
-
       .upgrade-btn {
         display: block;
         width: 100%;
@@ -188,108 +203,116 @@
         border: none;
         border-radius: 6px;
         cursor: pointer;
-        transition: transform 0.15s ease;
       }
 
-      .upgrade-btn:hover {
-        transform: scale(1.02);
-      }
-
+      /* Content */
       .content {
         padding: 16px;
       }
 
-      .section {
-        margin-bottom: 20px;
+      /* Personality Selector */
+      .personality-section {
+        margin-bottom: 16px;
       }
-
       .section-title {
         font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         color: var(--text-light);
-        margin-bottom: 12px;
+        margin-bottom: 10px;
+      }
+      .personality-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .p-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 4px;
+        background: var(--bg-secondary);
+        border: 2px solid transparent;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--text-light);
+      }
+      .p-option:hover {
+        border-color: var(--primary-light);
+      }
+      .p-option.active {
+        border-color: var(--primary);
+        background: var(--primary-light);
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .p-option .p-emoji {
+        font-size: 20px;
+      }
+      .p-option.locked {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .p-option .pro-lock {
+        font-size: 8px;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(139, 92, 246, 0.1);
+        padding: 1px 4px;
+        border-radius: 3px;
       }
 
+      /* Settings */
       .form-group {
         margin-bottom: 14px;
       }
-
       label {
         display: block;
         font-size: 13px;
         font-weight: 500;
         margin-bottom: 6px;
-        color: var(--text);
       }
-
-      input[type="text"],
-      select {
+      input[type="text"] {
         width: 100%;
         padding: 10px 12px;
         font-size: 13px;
-        color: var(--text);
-        background: var(--bg);
         border: 1px solid var(--border);
         border-radius: 8px;
         outline: none;
-        transition: border-color 0.15s ease;
+        transition: border-color 0.15s;
+        background: var(--bg);
+        color: var(--text);
       }
-
-      input[type="text"]:focus,
-      select:focus {
+      input[type="text"]:focus {
         border-color: var(--primary);
       }
 
-      select {
-        cursor: pointer;
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 12px center;
-      }
-
-      .personality-locked {
-        opacity: 0.5;
-        pointer-events: none;
-      }
-
-      .pro-badge {
-        display: inline-block;
-        padding: 2px 6px;
-        font-size: 10px;
-        font-weight: 600;
-        background: linear-gradient(135deg, var(--primary), #8b5cf6);
-        color: white;
-        border-radius: 4px;
-        margin-left: 6px;
-      }
-
+      /* Toggle */
       .toggle-group {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 10px 0;
       }
-
       .toggle-label {
         font-size: 13px;
         font-weight: 500;
       }
-
       .toggle {
         position: relative;
         width: 44px;
         height: 24px;
       }
-
       .toggle input {
         opacity: 0;
         width: 0;
         height: 0;
       }
-
       .toggle-slider {
         position: absolute;
         cursor: pointer;
@@ -297,11 +320,10 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background-color: var(--border);
+        background: var(--border);
         transition: 0.2s;
         border-radius: 24px;
       }
-
       .toggle-slider:before {
         position: absolute;
         content: "";
@@ -309,51 +331,83 @@
         width: 18px;
         left: 3px;
         bottom: 3px;
-        background-color: white;
+        background: white;
         transition: 0.2s;
         border-radius: 50%;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
-
       .toggle input:checked + .toggle-slider {
-        background-color: var(--primary);
+        background: var(--primary);
       }
-
       .toggle input:checked + .toggle-slider:before {
         transform: translateX(20px);
       }
 
+      /* Quick Actions */
+      .quick-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .action-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 14px 10px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-light);
+        text-decoration: none;
+      }
+      .action-card:hover {
+        border-color: var(--primary);
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .action-card .action-emoji {
+        font-size: 22px;
+      }
+      .action-card.locked {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Buttons */
       .btn {
         width: 100%;
         padding: 12px;
         font-size: 14px;
         font-weight: 600;
         color: white;
-        background: var(--primary);
+        background: linear-gradient(135deg, var(--primary), var(--accent));
         border: none;
         border-radius: 8px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: all 0.15s;
       }
-
       .btn:hover {
-        background: var(--primary-hover);
+        opacity: 0.9;
       }
-
       .btn:active {
         transform: scale(0.98);
       }
-
       .btn-secondary {
         background: var(--bg-secondary);
         color: var(--text);
         border: 1px solid var(--border);
       }
-
       .btn-secondary:hover {
         background: var(--border);
       }
 
+      /* Status */
       .status {
         display: flex;
         align-items: center;
@@ -363,65 +417,39 @@
         border-radius: 8px;
         margin-bottom: 14px;
       }
-
       .status.success {
         background: rgba(16, 185, 129, 0.1);
         color: var(--success);
       }
-
       .status.error {
         background: rgba(239, 68, 68, 0.1);
         color: var(--error);
       }
-
       .status.hidden {
         display: none;
       }
 
+      /* Footer */
       .footer {
         padding: 12px 16px;
         text-align: center;
         border-top: 1px solid var(--border);
         background: var(--bg-secondary);
       }
-
       .footer-links {
         display: flex;
         justify-content: center;
         gap: 16px;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
       }
-
       .footer a {
         font-size: 12px;
         color: var(--primary);
         text-decoration: none;
       }
-
-      .footer a:hover {
-        text-decoration: underline;
-      }
-
       .footer p {
-        font-size: 11px;
+        font-size: 10px;
         color: var(--text-light);
-      }
-
-      /* Login prompt */
-      .login-prompt {
-        padding: 20px;
-        text-align: center;
-      }
-
-      .login-prompt h3 {
-        font-size: 16px;
-        margin-bottom: 8px;
-      }
-
-      .login-prompt p {
-        font-size: 13px;
-        color: var(--text-light);
-        margin-bottom: 16px;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -437,45 +465,40 @@
   </head>
   <body>
     <div class="header">
-      <h1>✨ Instagram AI Copilot</h1>
-      <p>Your intelligent DM assistant</p>
+      <h1>💕 Rizz.AI</h1>
+      <p>Your dating conversation coach</p>
     </div>
 
-    <!-- User Banner (logged in) -->
-    <div id="userBanner" class="user-banner" style="display: none">
-      <div class="user-info">
-        <div class="user-avatar" id="userAvatar">U</div>
-        <div class="user-details">
-          <span class="user-name" id="userName">User</span>
-          <span class="user-plan" id="userPlan">Free Plan</span>
-        </div>
+    <!-- Random Confidence Tip -->
+    <div class="tip-banner" id="tipBanner">
+      <span class="tip-emoji">💪</span>
+      <div>
+        <strong>Confidence Tip</strong>
+        <span id="tipText"
+          >They're talking to you because they WANT to. You've already passed
+          the first test!</span
+        >
       </div>
-      <a
-        href="#"
-        id="logoutBtn"
-        style="font-size: 12px; color: var(--text-light)"
-        >Logout</a
-      >
     </div>
 
     <!-- Usage Tracker -->
-    <div id="usageTracker" class="usage-tracker" style="display: none">
+    <div id="usageTracker" class="usage-tracker">
       <div class="usage-header">
-        <span class="usage-title">Today's Usage</span>
-        <span class="usage-count" id="usageCount">0 / 5 suggestions</span>
+        <span class="usage-title">Today's Suggestions</span>
+        <span class="usage-count" id="usageCount">0 / 5 used</span>
       </div>
       <div class="usage-bar">
         <div class="usage-fill" id="usageFill" style="width: 0%"></div>
       </div>
     </div>
 
-    <!-- Upgrade Banner (for free users near limit) -->
+    <!-- Upgrade Banner -->
     <div id="upgradeBanner" class="upgrade-banner">
-      <h3>🚀 Upgrade to Pro</h3>
-      <p>
-        Get unlimited AI suggestions, all 7 personalities, and priority support!
-      </p>
-      <button class="upgrade-btn" id="upgradeBtn">Upgrade for $9/month</button>
+      <h3>👑 Unlock All 8 Modes</h3>
+      <p>Get Flirty, Bold, Witty, Deep & Rizz modes + unlimited suggestions!</p>
+      <button class="upgrade-btn" id="upgradeBtn">
+        Upgrade to Pro — $9/mo
+      </button>
     </div>
 
     <div class="content">
@@ -483,52 +506,86 @@
         <span id="status-text"></span>
       </div>
 
-      <!-- Login Prompt (logged out) -->
-      <div id="loginPrompt" class="login-prompt" style="display: none">
-        <h3>Sign in to unlock features</h3>
-        <p>
-          Track your usage, save settings, and upgrade to Pro for unlimited
-          suggestions.
-        </p>
-        <button class="btn" id="signInBtn">Sign In / Sign Up</button>
+      <!-- Quick Actions (Pro Features) -->
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-actions">
+        <a class="action-card" id="iceBreakersBtn">
+          <span class="action-emoji">❄️</span>
+          Ice Breakers
+        </a>
+        <a class="action-card" id="coachBtn">
+          <span class="action-emoji">🧠</span>
+          Analyze Chat
+        </a>
+        <a class="action-card" id="bioBtn">
+          <span class="action-emoji">📝</span>
+          Bio Generator
+        </a>
+        <a class="action-card" id="tipsBtn">
+          <span class="action-emoji">💪</span>
+          More Tips
+        </a>
       </div>
 
-      <div id="settingsSection" class="section">
-        <div class="section-title">Settings</div>
-
-        <div class="form-group">
-          <label for="apiUrl">Backend API URL</label>
-          <input type="text" id="apiUrl" placeholder="http://localhost:3000" />
+      <!-- Personality Modes -->
+      <div class="personality-section">
+        <div class="section-title">Personality Mode</div>
+        <div class="personality-grid" id="personalityGrid">
+          <!-- Free -->
+          <div class="p-option active" data-personality="warmup">
+            <span class="p-emoji">☕</span>
+            <span>Warm Up</span>
+          </div>
+          <div class="p-option" data-personality="smooth">
+            <span class="p-emoji">🎵</span>
+            <span>Smooth</span>
+          </div>
+          <div class="p-option" data-personality="chill">
+            <span class="p-emoji">😎</span>
+            <span>Chill</span>
+          </div>
+          <!-- Pro (shown but locked for free users) -->
+          <div class="p-option" data-personality="flirty" data-pro="true">
+            <span class="p-emoji">😘</span>
+            <span>Flirty</span>
+            <span class="pro-lock">PRO</span>
+          </div>
+          <div class="p-option" data-personality="bold" data-pro="true">
+            <span class="p-emoji">🔥</span>
+            <span>Bold</span>
+            <span class="pro-lock">PRO</span>
+          </div>
+          <div class="p-option" data-personality="witty" data-pro="true">
+            <span class="p-emoji">😂</span>
+            <span>Witty</span>
+            <span class="pro-lock">PRO</span>
+          </div>
+          <div class="p-option" data-personality="deep" data-pro="true">
+            <span class="p-emoji">🌙</span>
+            <span>Deep</span>
+            <span class="pro-lock">PRO</span>
+          </div>
+          <div class="p-option" data-personality="rizz" data-pro="true">
+            <span class="p-emoji">👑</span>
+            <span>Rizz</span>
+            <span class="pro-lock">PRO</span>
+          </div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="personality">Default Reply Personality</label>
-          <select id="personality">
-            <option value="neutral">😐 Neutral</option>
-            <option value="professional">👔 Professional</option>
-            <option value="short">⚡ Short & Quick</option>
-            <option value="flirty" class="pro-option">
-              😘 Flirty <span class="pro-badge">PRO</span>
-            </option>
-            <option value="confident" class="pro-option">
-              💪 Confident <span class="pro-badge">PRO</span>
-            </option>
-            <option value="funny" class="pro-option">
-              😄 Funny <span class="pro-badge">PRO</span>
-            </option>
-            <option value="emotional" class="pro-option">
-              ❤️ Emotional <span class="pro-badge">PRO</span>
-            </option>
-          </select>
-        </div>
+      <!-- Settings -->
+      <div class="section-title">Settings</div>
+      <div class="form-group">
+        <label for="apiUrl">Backend API URL</label>
+        <input type="text" id="apiUrl" placeholder="http://localhost:3000" />
+      </div>
 
-        <div class="toggle-group">
-          <span class="toggle-label">Enable AI Copilot</span>
-          <label class="toggle">
-            <input type="checkbox" id="enabled" checked />
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
+      <div class="toggle-group">
+        <span class="toggle-label">Enable Rizz.AI</span>
+        <label class="toggle">
+          <input type="checkbox" id="enabled" checked />
+          <span class="toggle-slider"></span>
+        </label>
       </div>
 
       <button class="btn" id="saveBtn">Save Settings</button>
@@ -536,11 +593,11 @@
 
     <div class="footer">
       <div class="footer-links">
-        <a href="https://aicopilot.com/help" target="_blank">Help</a>
-        <a href="https://aicopilot.com/pricing" target="_blank">Pricing</a>
-        <a href="https://aicopilot.com/privacy" target="_blank">Privacy</a>
+        <a href="https://rizz-ai.com/help" target="_blank">Help</a>
+        <a href="https://rizz-ai.com/pricing" target="_blank">Pricing</a>
+        <a href="https://rizz-ai.com/privacy" target="_blank">Privacy</a>
       </div>
-      <p>v2.0.0 • Go to Instagram DMs to start</p>
+      <p>Rizz.AI v3.0 • Go to Instagram DMs to start</p>
     </div>
 
     <script src="popup.js"></script>

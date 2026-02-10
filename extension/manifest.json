@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "Instagram AI Copilot",
-    "version": "1.0.0",
-    "description": "Real-time AI reply suggestion assistant for Instagram Web DMs",
+    "name": "Rizz.AI — Dating Conversation Coach",
+    "version": "3.0.0",
+    "description": "AI-powered dating coach for Instagram DMs. Get perfect replies, ice breakers, and conversation coaching — built for shy texters.",
     "permissions": [
         "storage",
         "activeTab"

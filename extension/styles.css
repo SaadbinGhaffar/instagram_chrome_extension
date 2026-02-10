@@ -1,26 +1,27 @@
 /**
- * Instagram AI Copilot - Styles
- * 
- * Modern, minimal styles that don't break Instagram's layout
+ * Rizz.AI — Extension Content Styles
+ * Dating-focused design with confidence levels for replies
  */
 
 /* ============================================
    CSS Variables
    ============================================ */
 :root {
-  --ai-copilot-primary: #6366f1;
-  --ai-copilot-primary-hover: #4f46e5;
-  --ai-copilot-primary-light: rgba(99, 102, 241, 0.1);
-  --ai-copilot-text: #1a1a2e;
-  --ai-copilot-text-light: #64748b;
-  --ai-copilot-bg: #ffffff;
-  --ai-copilot-bg-secondary: #f8fafc;
-  --ai-copilot-border: #e2e8f0;
-  --ai-copilot-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --ai-copilot-error: #ef4444;
-  --ai-copilot-success: #10b981;
-  --ai-copilot-radius: 12px;
-  --ai-copilot-radius-sm: 8px;
+  --rizz-primary: #ec4899;
+  --rizz-primary-hover: #db2777;
+  --rizz-primary-light: rgba(236, 72, 153, 0.1);
+  --rizz-accent: #8b5cf6;
+  --rizz-text: #1a1a2e;
+  --rizz-text-light: #64748b;
+  --rizz-bg: #ffffff;
+  --rizz-bg-secondary: #faf5ff;
+  --rizz-border: #e2e8f0;
+  --rizz-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  --rizz-success: #10b981;
+  --rizz-warning: #f59e0b;
+  --rizz-error: #ef4444;
+  --rizz-radius: 14px;
+  --rizz-radius-sm: 10px;
 }
 
 /* ============================================
@@ -36,20 +37,20 @@
 }
 
 /* ============================================
-   AI Suggest Button
+   Rizz Suggest Button
    ============================================ */
 .ai-copilot-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: 8px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ai-copilot-primary);
-  background: var(--ai-copilot-primary-light);
+  color: var(--rizz-primary);
+  background: var(--rizz-primary-light);
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: 24px;
   cursor: pointer;
   transition: all 0.2s ease;
   outline: none;
@@ -57,9 +58,10 @@
 }
 
 .ai-copilot-btn:hover {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: var(--ai-copilot-primary);
+  background: rgba(236, 72, 153, 0.15);
+  border-color: var(--rizz-primary);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
 }
 
 .ai-copilot-btn:active {
@@ -77,27 +79,27 @@
    ============================================ */
 .ai-copilot-suggestions {
   position: absolute;
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + 10px);
   left: 0;
   right: 0;
-  background: var(--ai-copilot-bg);
-  border: 1px solid var(--ai-copilot-border);
-  border-radius: var(--ai-copilot-radius);
-  box-shadow: var(--ai-copilot-shadow);
+  background: var(--rizz-bg);
+  border: 1px solid var(--rizz-border);
+  border-radius: var(--rizz-radius);
+  box-shadow: var(--rizz-shadow);
   overflow: hidden;
-  animation: slideUp 0.2s ease-out;
-  max-width: 400px;
-  min-width: 280px;
+  animation: rizzSlideUp 0.25s ease-out;
+  max-width: 420px;
+  min-width: 300px;
 }
 
 .ai-copilot-suggestions.hidden {
   display: none;
 }
 
-@keyframes slideUp {
+@keyframes rizzSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -113,13 +115,21 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: var(--ai-copilot-bg-secondary);
-  border-bottom: 1px solid var(--ai-copilot-border);
+  background: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 0.05),
+    rgba(139, 92, 246, 0.05)
+  );
+  border-bottom: 1px solid var(--rizz-border);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ai-copilot-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--rizz-text-light);
+}
+
+.ai-copilot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .ai-copilot-close-btn {
@@ -131,7 +141,7 @@
   padding: 0;
   font-size: 18px;
   line-height: 1;
-  color: var(--ai-copilot-text-light);
+  color: var(--rizz-text-light);
   background: transparent;
   border: none;
   border-radius: 50%;
@@ -140,12 +150,12 @@
 }
 
 .ai-copilot-close-btn:hover {
-  background: var(--ai-copilot-border);
-  color: var(--ai-copilot-text);
+  background: var(--rizz-border);
+  color: var(--rizz-text);
 }
 
 /* ============================================
-   Reply Buttons
+   Reply Buttons (3 confidence levels)
    ============================================ */
 .ai-copilot-replies {
   padding: 8px;
@@ -159,23 +169,76 @@
   padding: 12px 16px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--ai-copilot-text);
+  color: var(--rizz-text);
   text-align: left;
-  background: var(--ai-copilot-bg);
-  border: 1px solid var(--ai-copilot-border);
-  border-radius: var(--ai-copilot-radius-sm);
+  background: var(--rizz-bg);
+  border: 1px solid var(--rizz-border);
+  border-radius: var(--rizz-radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Confidence level indicators */
+.ai-copilot-reply:nth-child(1) {
+  border-left: 3px solid var(--rizz-success);
+}
+.ai-copilot-reply:nth-child(2) {
+  border-left: 3px solid var(--rizz-accent);
+}
+.ai-copilot-reply:nth-child(3) {
+  border-left: 3px solid var(--rizz-primary);
+}
+
+.ai-copilot-reply .reply-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  opacity: 0.6;
+}
+
+.ai-copilot-reply:nth-child(1) .reply-label {
+  color: var(--rizz-success);
+}
+.ai-copilot-reply:nth-child(2) .reply-label {
+  color: var(--rizz-accent);
+}
+.ai-copilot-reply:nth-child(3) .reply-label {
+  color: var(--rizz-primary);
 }
 
 .ai-copilot-reply:hover {
-  background: var(--ai-copilot-primary-light);
-  border-color: var(--ai-copilot-primary);
-  transform: scale(1.01);
+  background: var(--rizz-primary-light);
+  border-color: var(--rizz-primary);
+  transform: translateX(4px);
 }
 
 .ai-copilot-reply:active {
-  transform: scale(0.99);
+  transform: translateX(2px);
+}
+
+/* ============================================
+   Confidence Tip in Suggestions Panel
+   ============================================ */
+.ai-copilot-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 8px 8px;
+  padding: 10px 12px;
+  background: rgba(251, 191, 36, 0.06);
+  border-radius: var(--rizz-radius-sm);
+  font-size: 11px;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+.ai-copilot-tip-icon {
+  flex-shrink: 0;
+  font-size: 14px;
 }
 
 /* ============================================
@@ -183,25 +246,31 @@
    ============================================ */
 .ai-copilot-loading {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 24px;
-  color: var(--ai-copilot-text-light);
+  padding: 28px;
+  color: var(--rizz-text-light);
   font-size: 14px;
+}
+
+.ai-copilot-loading-text {
+  font-size: 13px;
+  color: var(--rizz-text-light);
 }
 
 .ai-copilot-spinner {
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--ai-copilot-border);
-  border-top-color: var(--ai-copilot-primary);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--rizz-border);
+  border-top-color: var(--rizz-primary);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: rizzSpin 0.8s linear infinite;
 }
 
-@keyframes spin {
+@keyframes rizzSpin {
   to {
     transform: rotate(360deg);
   }
@@ -217,25 +286,25 @@
   justify-content: center;
   gap: 12px;
   padding: 20px;
-  color: var(--ai-copilot-error);
+  color: var(--rizz-error);
   font-size: 13px;
   text-align: center;
 }
 
 .ai-copilot-retry-btn {
-  padding: 8px 16px;
+  padding: 8px 18px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--ai-copilot-primary);
-  background: var(--ai-copilot-primary-light);
+  color: var(--rizz-primary);
+  background: var(--rizz-primary-light);
   border: none;
-  border-radius: 16px;
+  border-radius: 20px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .ai-copilot-retry-btn:hover {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(236, 72, 153, 0.2);
 }
 
 /* ============================================
@@ -243,12 +312,17 @@
    ============================================ */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ai-copilot-text: #f1f5f9;
-    --ai-copilot-text-light: #94a3b8;
-    --ai-copilot-bg: #1e293b;
-    --ai-copilot-bg-secondary: #0f172a;
-    --ai-copilot-border: #334155;
-    --ai-copilot-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --rizz-text: #f1f5f9;
+    --rizz-text-light: #94a3b8;
+    --rizz-bg: #1e293b;
+    --rizz-bg-secondary: #0f172a;
+    --rizz-border: #334155;
+    --rizz-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .ai-copilot-tip {
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.08);
   }
 }
 
@@ -256,12 +330,12 @@
 html[style*="color-scheme: dark"] .ai-copilot-wrapper,
 body[style*="background-color: rgb(0, 0, 0)"] .ai-copilot-wrapper,
 body[style*="background: rgb(0, 0, 0)"] .ai-copilot-wrapper {
-  --ai-copilot-text: #f1f5f9;
-  --ai-copilot-text-light: #94a3b8;
-  --ai-copilot-bg: #262626;
-  --ai-copilot-bg-secondary: #1a1a1a;
-  --ai-copilot-border: #363636;
-  --ai-copilot-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --rizz-text: #f1f5f9;
+  --rizz-text-light: #94a3b8;
+  --rizz-bg: #262626;
+  --rizz-bg-secondary: #1a1a1a;
+  --rizz-border: #363636;
+  --rizz-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
 
 /* ============================================
@@ -272,7 +346,6 @@ body[style*="background: rgb(0, 0, 0)"] .ai-copilot-wrapper {
     max-width: 100%;
     min-width: auto;
   }
-
   .ai-copilot-reply {
     padding: 10px 14px;
     font-size: 13px;

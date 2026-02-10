@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Instagram AI Copilot - Your intelligent DM assistant. Generate perfect replies with AI. Never run out of things to say."
+      content="Rizz.AI — The AI dating coach that helps you craft perfect DM replies. Stop overthinking, start connecting. Built for shy people who deserve great conversations."
     />
     <meta
       name="keywords"
-      content="Instagram, AI, DM, Chrome Extension, Reply Generator, Social Media"
+      content="dating, AI, DM, Instagram, conversation coach, rizz, dating app, reply generator, flirting"
     />
-    <title>Instagram AI Copilot - Never Run Out of Things to Say</title>
+    <title>Rizz.AI — Stop Overthinking, Start Connecting</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -25,42 +25,51 @@
     <nav class="navbar">
       <div class="container">
         <a href="#" class="logo">
-          <span class="logo-icon">✨</span>
-          <span class="logo-text">AI Copilot</span>
+          <span class="logo-icon">💕</span>
+          <span class="logo-text">Rizz<span class="logo-dot">.AI</span></span>
         </a>
         <div class="nav-links">
           <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="login.html" class="btn btn-secondary">Login</a>
-          <a href="#pricing" class="btn btn-primary">Get Started Free</a>
+          <a href="login.html" class="btn btn-ghost-nav">Login</a>
+          <a href="#pricing" class="btn btn-primary btn-nav">Try Free</a>
         </div>
-        <button class="mobile-menu-btn" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+        >
+          <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-bg"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
       <div class="container">
         <div class="hero-content">
-          <div class="badge">🚀 Used by 10,000+ Instagram users</div>
+          <div class="badge animate-float">
+            <span class="badge-dot"></span>
+            Used by 10,000+ shy texters who found their confidence
+          </div>
           <h1>
-            Never Run Out of <span class="gradient-text">Things to Say</span> in
-            DMs
+            Stop Overthinking.<br /><span class="gradient-text"
+              >Start Connecting.</span
+            >
           </h1>
           <p class="hero-subtitle">
-            AI-powered reply suggestions for Instagram DMs. Craft the perfect
-            response in seconds, not minutes. Be witty, charming, and
-            unforgettable.
+            The AI dating coach that lives in your Instagram DMs. Get perfect
+            reply suggestions, ice breakers, and conversation coaching — all
+            designed for people who deserve great conversations but don't always
+            know what to say.
           </p>
           <div class="hero-cta">
-            <a href="#pricing" class="btn btn-primary btn-large">
-              <span>Start Free Trial</span>
+            <a href="signup.html" class="btn btn-primary btn-large btn-glow">
+              <span>Start Free — No Card Required</span>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
                   d="M4 10H16M16 10L11 5M16 10L11 15"
@@ -73,59 +82,114 @@
             </a>
             <a href="#demo" class="btn btn-ghost btn-large">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M8 6L14 10L8 14V6Z" fill="currentColor" />
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path d="M8.5 7L13 10L8.5 13V7Z" fill="currentColor" />
               </svg>
-              <span>Watch Demo</span>
+              <span>See It In Action</span>
             </a>
           </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-number">50K+</span>
-              <span class="stat-label">Replies Generated</span>
+          <div class="hero-social-proof">
+            <div class="avatar-stack">
+              <div
+                class="avatar"
+                style="background: linear-gradient(135deg, #f472b6, #ec4899)"
+              >
+                S
+              </div>
+              <div
+                class="avatar"
+                style="background: linear-gradient(135deg, #818cf8, #6366f1)"
+              >
+                M
+              </div>
+              <div
+                class="avatar"
+                style="background: linear-gradient(135deg, #34d399, #10b981)"
+              >
+                A
+              </div>
+              <div
+                class="avatar"
+                style="background: linear-gradient(135deg, #fbbf24, #f59e0b)"
+              >
+                J
+              </div>
+              <div
+                class="avatar"
+                style="background: linear-gradient(135deg, #f87171, #ef4444)"
+              >
+                K
+              </div>
             </div>
-            <div class="stat">
-              <span class="stat-number">4.9★</span>
-              <span class="stat-label">User Rating</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">2 sec</span>
-              <span class="stat-label">Avg Response Time</span>
+            <div class="social-proof-text">
+              <strong>4.9★</strong> from 2,400+ reviews • "Changed my dating
+              life"
             </div>
           </div>
         </div>
-        <div class="hero-image">
-          <div class="browser-mockup">
-            <div class="browser-header">
-              <div class="browser-dots">
-                <span></span>
-                <span></span>
-                <span></span>
+
+        <!-- Phone Mockup Demo -->
+        <div class="hero-demo" id="demo">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="dm-header">
+                <div class="dm-avatar">✨</div>
+                <div class="dm-name">
+                  <strong>Sarah</strong>
+                  <span>Active now</span>
+                </div>
               </div>
-              <div class="browser-url">instagram.com/direct/inbox</div>
-            </div>
-            <div class="browser-content">
-              <div class="demo-chat">
-                <div class="demo-message received">
-                  <p>Hey! Just saw your story from the concert 🎵</p>
+              <div class="dm-messages">
+                <div class="msg them">
+                  <p>Hey! I saw we both like hiking ⛰️</p>
                 </div>
-                <div class="demo-message received">
-                  <p>How was it? Looked amazing!</p>
+                <div class="msg them">
+                  <p>Have you ever done any crazy trails?</p>
                 </div>
-                <div class="ai-suggest-demo">
-                  <div class="ai-button">✨ AI Suggest</div>
-                  <div class="ai-suggestions">
-                    <div class="suggestion">
-                      "It was absolutely insane! The energy was unreal. You
-                      should've been there!"
-                    </div>
-                    <div class="suggestion">
-                      "Best concert of my life honestly. Are you into live music
-                      too?"
-                    </div>
-                    <div class="suggestion">
-                      "Thanks! Yeah it was worth every penny. What kind of music
-                      are you into?"
-                    </div>
+                <div class="msg-spacer"></div>
+                <div class="rizz-panel">
+                  <div class="rizz-header">
+                    <span class="rizz-icon">💕</span>
+                    <span class="rizz-title">Rizz.AI Suggestions</span>
+                    <span class="rizz-badge">☕ Warm Up</span>
+                  </div>
+                  <div class="rizz-option safe" data-label="Safe & Easy">
+                    <span class="option-tag">😊 Safe</span>
+                    <p>
+                      Yeah! I did this incredible trail in Colorado last summer
+                      — the views were insane. What's your favorite hike so far?
+                    </p>
+                  </div>
+                  <div
+                    class="rizz-option confident"
+                    data-label="Show Personality"
+                  >
+                    <span class="option-tag">💪 Confident</span>
+                    <p>
+                      Oh you have no idea 😂 I once got completely lost on a
+                      trail for 3 hours and honestly it was the best part of the
+                      trip. Are you more of a scenic walk or edge-of-a-cliff
+                      person?
+                    </p>
+                  </div>
+                  <div class="rizz-option bold" data-label="Create a Spark">
+                    <span class="option-tag">🔥 Bold</span>
+                    <p>
+                      Crazy trails are my thing honestly. There's this amazing
+                      sunset hike I've been wanting to try — I feel like you'd
+                      be the perfect hiking partner for it 😏
+                    </p>
+                  </div>
+                  <div class="rizz-tip">
+                    <span>💡</span> They asked a question — they're interested!
+                    Answer enthusiastically and ask one back.
                   </div>
                 </div>
               </div>
@@ -135,15 +199,58 @@
       </div>
     </section>
 
-    <!-- Social Proof -->
-    <section class="social-proof">
+    <!-- Problem / Empathy Section -->
+    <section class="empathy">
       <div class="container">
-        <p>Trusted by users who DM on</p>
-        <div class="logos">
-          <span class="company-logo">Instagram</span>
-          <span class="company-logo">Dating Apps</span>
-          <span class="company-logo">Business DMs</span>
-          <span class="company-logo">Networking</span>
+        <div class="section-header">
+          <h2>
+            We Get It. <span class="gradient-text">Texting Is Hard.</span>
+          </h2>
+          <p>Especially when you care about the outcome.</p>
+        </div>
+        <div class="empathy-grid">
+          <div class="empathy-card">
+            <div class="empathy-emoji">😰</div>
+            <h3>The Overthinking Loop</h3>
+            <p>
+              You type, delete, retype, delete again. 20 minutes later you still
+              haven't sent anything. Sound familiar?
+            </p>
+          </div>
+          <div class="empathy-card">
+            <div class="empathy-emoji">📱</div>
+            <h3>The Blank Screen Panic</h3>
+            <p>
+              They sent the perfect message and now you're staring at your phone
+              with zero idea what to say back.
+            </p>
+          </div>
+          <div class="empathy-card">
+            <div class="empathy-emoji">😅</div>
+            <h3>The "Hey" Spiral</h3>
+            <p>
+              You know "hey" is boring but nothing else feels right. So you send
+              "hey" and wonder why they didn't reply.
+            </p>
+          </div>
+          <div class="empathy-card">
+            <div class="empathy-emoji">💔</div>
+            <h3>The Missed Connection</h3>
+            <p>
+              You had something going but the conversation died because you
+              didn't know how to keep it alive.
+            </p>
+          </div>
+        </div>
+        <div class="empathy-solution">
+          <p>
+            <strong>What if you had a coach right there in your DMs?</strong>
+            Someone who could suggest the perfect reply for every situation —
+            and help you feel confident about sending it?
+          </p>
+          <a href="#features" class="btn btn-primary btn-large"
+            >That's Exactly What Rizz.AI Does →</a
+          >
         </div>
       </div>
     </section>
@@ -153,58 +260,200 @@
       <div class="container">
         <div class="section-header">
           <h2>
-            Everything You Need to <span class="gradient-text">Master DMs</span>
+            Your Secret Weapon for
+            <span class="gradient-text">Better Conversations</span>
           </h2>
           <p>
-            Powerful AI features designed to make every conversation engaging
+            Everything you need to go from "I don't know what to say" to "I
+            can't believe I said that!"
           </p>
         </div>
+
+        <!-- Feature 1: Reply Suggestions -->
+        <div class="feature-showcase">
+          <div class="feature-content">
+            <div class="feature-badge">Core Feature</div>
+            <h3>3 Replies, 3 Confidence Levels</h3>
+            <p>
+              Every suggestion comes in three flavors:
+              <strong>Safe</strong> (for when you're nervous),
+              <strong>Confident</strong> (for when you're feeling good), and
+              <strong>Bold</strong> (for when you're ready to shoot your shot).
+              You choose your comfort level.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="check-icon">✓</span> Context-aware — AI reads the
+                whole conversation
+              </li>
+              <li>
+                <span class="check-icon">✓</span> Sound like YOU, not a robot
+              </li>
+              <li>
+                <span class="check-icon">✓</span> One click to insert into your
+                message box
+              </li>
+              <li>
+                <span class="check-icon">✓</span> Includes coaching tips with
+                every suggestion
+              </li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-card-stack">
+              <div class="mini-card safe">
+                😊 <strong>Safe:</strong> "That's awesome! What got you into
+                photography?"
+              </div>
+              <div class="mini-card confident">
+                💪 <strong>Confident:</strong> "Okay photographer, show me your
+                best shot then 📸"
+              </div>
+              <div class="mini-card bold">
+                🔥 <strong>Bold:</strong> "You should photograph me sometime.
+                I've been told I have a good side 😏"
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Ice Breakers -->
+        <div class="feature-showcase reverse">
+          <div class="feature-content">
+            <div class="feature-badge pro-badge">Pro Feature</div>
+            <h3>Ice Breaker Generator</h3>
+            <p>
+              Never send "hey" again. Our AI crafts unique first messages based
+              on their profile, stories, and interests. Every ice breaker is
+              designed to be <strong>easy for them to respond to</strong> — the
+              hardest part of any conversation.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="check-icon">✓</span> Based on their actual profile
+                & stories
+              </li>
+              <li>
+                <span class="check-icon">✓</span> 5 options from funny to
+                genuine
+              </li>
+              <li>
+                <span class="check-icon">✓</span> Low-pressure,
+                high-response-rate openers
+              </li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="icebreaker-demo">
+              <div class="ib-header">❄️ Ice Breakers for @sarah.travels</div>
+              <div class="ib-item">
+                "Your Bali photos are making me unreasonably jealous — was the
+                food as good as it looks?"
+              </div>
+              <div class="ib-item">
+                "Okay I have to ask — in your hiking photo, were you actually
+                that calm or were you internally screaming? 😂"
+              </div>
+              <div class="ib-item">
+                "We have the same taste in music and I feel like that means we'd
+                get along really well"
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: Conversation Coach -->
+        <div class="feature-showcase">
+          <div class="feature-content">
+            <div class="feature-badge pro-badge">Pro Feature</div>
+            <h3>Live Conversation Coach</h3>
+            <p>
+              Get real-time analysis of your conversations. Are they interested?
+              What are you doing well? What could you improve? Our AI coach
+              gives you <strong>kind, actionable feedback</strong> that builds
+              your confidence over time.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="check-icon">✓</span> Interest level detection
+              </li>
+              <li>
+                <span class="check-icon">✓</span> "What you're doing great"
+                highlights
+              </li>
+              <li>
+                <span class="check-icon">✓</span> Gentle improvement suggestions
+              </li>
+              <li>
+                <span class="check-icon">✓</span> "Your next best move" coaching
+              </li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="coach-demo">
+              <div class="coach-header">🧠 Conversation Analysis</div>
+              <div class="coach-score"><span>8</span>/10</div>
+              <div class="coach-verdict">They're definitely interested!</div>
+              <div class="coach-item good">
+                ✅ Great job asking about their trip — shows genuine interest
+              </div>
+              <div class="coach-item good">
+                ✅ Your humor landed well — they sent 😂
+              </div>
+              <div class="coach-item improve">
+                💡 Try asking a follow-up question to keep momentum
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Grid: Smaller Features -->
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon">🧠</div>
-            <h3>Context-Aware AI</h3>
-            <p>
-              Our AI reads the entire conversation and generates replies that
-              make sense in context. No more generic responses.
-            </p>
-          </div>
-          <div class="feature-card">
             <div class="feature-icon">🎭</div>
-            <h3>7 Personality Modes</h3>
+            <h3>8 Personality Modes</h3>
             <p>
-              Switch between Neutral, Flirty, Confident, Funny, Professional,
-              Emotional, or Short based on your vibe.
+              From Warm Up for beginners to Rizz mode for when you're feeling
+              yourself. Find your voice.
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Instant Suggestions</h3>
+            <div class="feature-icon">📝</div>
+            <h3>Bio Generator</h3>
             <p>
-              Get 3 unique reply options in under 2 seconds. Never leave someone
-              on read again.
+              Create an attractive Instagram bio that gets people to message YOU
+              first.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💪</div>
+            <h3>Confidence Tips</h3>
+            <p>
+              Get a random confidence boost with every suggestion. Mindset
+              matters.
             </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🔒</div>
-            <h3>Privacy First</h3>
+            <h3>100% Private</h3>
             <p>
-              Your messages are never stored. We only analyze them to generate
-              suggestions, then they're gone.
+              Your conversations are never stored. We analyze, suggest, and
+              forget. Always.
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🎯</div>
-            <h3>One-Click Insert</h3>
+            <div class="feature-icon">⚡</div>
+            <h3>2-Second Replies</h3>
             <p>
-              Click any suggestion to instantly insert it into your message box.
-              Edit if needed, then send.
+              AI generates suggestions instantly. No more staring at your screen
+              for 20 minutes.
             </p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🌙</div>
-            <h3>Dark Mode Support</h3>
+            <h3>Dark Mode</h3>
             <p>
-              Seamlessly adapts to Instagram's dark theme. Looks native, feels
+              Seamlessly matches Instagram's dark theme. Looks native, feels
               natural.
             </p>
           </div>
@@ -213,37 +462,109 @@
     </section>
 
     <!-- How It Works -->
-    <section class="how-it-works">
+    <section class="how-it-works" id="how-it-works">
       <div class="container">
         <div class="section-header">
-          <h2>How It <span class="gradient-text">Works</span></h2>
-          <p>Start generating perfect replies in 3 simple steps</p>
+          <h2>
+            From Nervous to <span class="gradient-text">Natural</span> in 3
+            Steps
+          </h2>
+          <p>
+            Set up in 30 seconds. Start getting better at texting immediately.
+          </p>
         </div>
         <div class="steps">
           <div class="step">
             <div class="step-number">1</div>
-            <h3>Install Extension</h3>
-            <p>
-              Add Instagram AI Copilot to Chrome in one click. Takes 10 seconds.
-            </p>
+            <div class="step-content">
+              <h3>Install the Extension</h3>
+              <p>
+                Add Rizz.AI to Chrome — one click, 10 seconds, done. No account
+                needed to start.
+              </p>
+            </div>
           </div>
-          <div class="step-arrow">→</div>
+          <div class="step-connector"></div>
           <div class="step">
             <div class="step-number">2</div>
-            <h3>Open a DM</h3>
-            <p>
-              Go to any Instagram conversation. You'll see our ✨ AI Suggest
-              button.
-            </p>
+            <div class="step-content">
+              <h3>Open Any DM</h3>
+              <p>
+                Go to Instagram and open a conversation. You'll see our 💕
+                button next to the message input.
+              </p>
+            </div>
           </div>
-          <div class="step-arrow">→</div>
+          <div class="step-connector"></div>
           <div class="step">
             <div class="step-number">3</div>
-            <h3>Click & Reply</h3>
-            <p>
-              Get 3 AI suggestions instantly. Click to insert, edit if needed,
-              send!
-            </p>
+            <div class="step-content">
+              <h3>Pick Your Vibe & Send</h3>
+              <p>
+                Choose a reply that feels right. Click to insert it. Edit if you
+                want. Hit send with confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personality Modes Section -->
+    <section class="personalities">
+      <div class="container">
+        <div class="section-header">
+          <h2>Find Your <span class="gradient-text">Texting Voice</span></h2>
+          <p>8 personality modes that adapt to your mood and the situation</p>
+        </div>
+        <div class="personality-grid">
+          <div class="personality-card">
+            <div class="p-emoji">☕</div>
+            <h4>Warm Up</h4>
+            <p>Gentle & friendly</p>
+            <span class="p-tag free-tag">Free</span>
+          </div>
+          <div class="personality-card">
+            <div class="p-emoji">🎵</div>
+            <h4>Smooth</h4>
+            <p>Naturally charming</p>
+            <span class="p-tag free-tag">Free</span>
+          </div>
+          <div class="personality-card">
+            <div class="p-emoji">😎</div>
+            <h4>Chill</h4>
+            <p>Effortlessly cool</p>
+            <span class="p-tag free-tag">Free</span>
+          </div>
+          <div class="personality-card featured-personality">
+            <div class="p-emoji">😘</div>
+            <h4>Flirty</h4>
+            <p>Chemistry builder</p>
+            <span class="p-tag pro-tag">Pro</span>
+          </div>
+          <div class="personality-card">
+            <div class="p-emoji">🔥</div>
+            <h4>Bold</h4>
+            <p>Magnetic confidence</p>
+            <span class="p-tag pro-tag">Pro</span>
+          </div>
+          <div class="personality-card">
+            <div class="p-emoji">😂</div>
+            <h4>Witty</h4>
+            <p>Genuinely funny</p>
+            <span class="p-tag pro-tag">Pro</span>
+          </div>
+          <div class="personality-card">
+            <div class="p-emoji">🌙</div>
+            <h4>Deep</h4>
+            <p>Emotionally intelligent</p>
+            <span class="p-tag pro-tag">Pro</span>
+          </div>
+          <div class="personality-card featured-personality">
+            <div class="p-emoji">👑</div>
+            <h4>Rizz</h4>
+            <p>Maximum charisma</p>
+            <span class="p-tag pro-tag">Pro</span>
           </div>
         </div>
       </div>
@@ -253,47 +574,50 @@
     <section class="pricing" id="pricing">
       <div class="container">
         <div class="section-header">
-          <h2>
-            Simple, Transparent <span class="gradient-text">Pricing</span>
-          </h2>
-          <p>Start free, upgrade when you need more</p>
+          <h2>Invest in Your <span class="gradient-text">Confidence</span></h2>
+          <p>Less than a coffee date. Way more impact.</p>
         </div>
         <div class="pricing-toggle">
-          <span class="active">Monthly</span>
-          <label class="toggle">
+          <span class="toggle-label active" data-period="monthly">Monthly</span>
+          <label class="toggle-switch">
             <input type="checkbox" id="billingToggle" />
-            <span class="slider"></span>
+            <span class="toggle-track"></span>
           </label>
-          <span>Yearly <span class="save-badge">Save 40%</span></span>
+          <span class="toggle-label" data-period="yearly"
+            >Yearly <span class="save-badge">Save 40%</span></span
+          >
         </div>
         <div class="pricing-grid">
+          <!-- Free -->
           <div class="pricing-card">
             <div class="pricing-header">
-              <h3>Free</h3>
-              <p class="pricing-tagline">For casual users</p>
+              <h3>Starter</h3>
+              <p class="pricing-tagline">Dip your toes in</p>
             </div>
-            <div class="pricing-price">
+            <div class="pricing-amount">
               <span class="price">$0</span>
               <span class="period">/month</span>
             </div>
             <ul class="pricing-features">
               <li><span class="check">✓</span> 5 AI suggestions per day</li>
               <li><span class="check">✓</span> 3 personality modes</li>
-              <li><span class="check">✓</span> Basic context analysis</li>
-              <li><span class="x">✗</span> Priority support</li>
-              <li><span class="x">✗</span> Advanced personalities</li>
+              <li><span class="check">✓</span> Confidence tips</li>
+              <li><span class="check">✓</span> Basic conversation context</li>
+              <li><span class="x">✗</span> Ice breaker generator</li>
+              <li><span class="x">✗</span> Conversation coaching</li>
             </ul>
             <a href="signup.html" class="btn btn-secondary btn-full"
-              >Get Started Free</a
+              >Start Free</a
             >
           </div>
+          <!-- Pro -->
           <div class="pricing-card featured">
-            <div class="popular-badge">Most Popular</div>
+            <div class="popular-badge">Most Popular 🔥</div>
             <div class="pricing-header">
-              <h3>Pro</h3>
-              <p class="pricing-tagline">For power users</p>
+              <h3>Rizz Pro</h3>
+              <p class="pricing-tagline">Level up your dating game</p>
             </div>
-            <div class="pricing-price">
+            <div class="pricing-amount">
               <span class="price monthly-price">$9</span>
               <span class="price yearly-price" style="display: none">$5</span>
               <span class="period">/month</span>
@@ -303,37 +627,46 @@
                 <span class="check">✓</span> <strong>Unlimited</strong> AI
                 suggestions
               </li>
-              <li><span class="check">✓</span> All 7 personality modes</li>
-              <li><span class="check">✓</span> Advanced context analysis</li>
-              <li><span class="check">✓</span> Priority support</li>
-              <li><span class="check">✓</span> Early access to new features</li>
+              <li><span class="check">✓</span> All 8 personality modes</li>
+              <li><span class="check">✓</span> Ice breaker generator</li>
+              <li><span class="check">✓</span> Conversation coaching</li>
+              <li><span class="check">✓</span> Profile bio generator</li>
+              <li><span class="check">✓</span> Priority AI speed</li>
             </ul>
-            <a href="signup.html?plan=pro" class="btn btn-primary btn-full"
+            <a
+              href="signup.html?plan=pro"
+              class="btn btn-primary btn-full btn-glow"
               >Start 7-Day Free Trial</a
             >
             <p class="pricing-note">No credit card required</p>
           </div>
+          <!-- Ultimate -->
           <div class="pricing-card">
             <div class="pricing-header">
-              <h3>Business</h3>
-              <p class="pricing-tagline">For teams & agencies</p>
+              <h3>Ultimate</h3>
+              <p class="pricing-tagline">Main character energy</p>
             </div>
-            <div class="pricing-price">
-              <span class="price monthly-price">$29</span>
-              <span class="price yearly-price" style="display: none">$19</span>
+            <div class="pricing-amount">
+              <span class="price monthly-price">$19</span>
+              <span class="price yearly-price" style="display: none">$12</span>
               <span class="period">/month</span>
             </div>
             <ul class="pricing-features">
               <li><span class="check">✓</span> Everything in Pro</li>
-              <li><span class="check">✓</span> Up to 5 team members</li>
               <li><span class="check">✓</span> Custom personality training</li>
-              <li><span class="check">✓</span> Analytics dashboard</li>
-              <li><span class="check">✓</span> Dedicated support</li>
+              <li>
+                <span class="check">✓</span> Advanced conversation analytics
+              </li>
+              <li><span class="check">✓</span> Red/green flag detection</li>
+              <li><span class="check">✓</span> Multi-platform (coming soon)</li>
+              <li>
+                <span class="check">✓</span> 1-on-1 coaching (coming soon)
+              </li>
             </ul>
             <a
-              href="signup.html?plan=business"
+              href="signup.html?plan=ultimate"
               class="btn btn-secondary btn-full"
-              >Contact Sales</a
+              >Coming Soon</a
             >
           </div>
         </div>
@@ -344,49 +677,67 @@
     <section class="testimonials">
       <div class="container">
         <div class="section-header">
-          <h2>Loved by <span class="gradient-text">Thousands</span></h2>
-          <p>See what our users are saying</p>
+          <h2>Real People, <span class="gradient-text">Real Results</span></h2>
+          <p>From nervous texters to confident conversationalists</p>
         </div>
         <div class="testimonials-grid">
           <div class="testimonial-card">
             <div class="stars">★★★★★</div>
             <p>
-              "This extension literally saved my dating life. I used to struggle
-              with what to say, now I have perfect replies every time."
+              "I used to spend 30 minutes crafting a single message. Now I pick
+              the 'Safe' option when I'm nervous and 'Bold' when I'm feeling
+              brave. My match rate has literally tripled."
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar">M</div>
+              <div
+                class="author-avatar"
+                style="background: linear-gradient(135deg, #818cf8, #6366f1)"
+              >
+                M
+              </div>
               <div class="author-info">
-                <strong>Mike T.</strong>
-                <span>Dating App User</span>
+                <strong>Marcus, 24</strong>
+                <span>Was stuck at "hey" for years</span>
               </div>
             </div>
           </div>
           <div class="testimonial-card">
             <div class="stars">★★★★★</div>
             <p>
-              "I run a social media agency. This saves me hours every week
-              responding to client DMs. The professional mode is 🔥"
+              "The conversation coaching feature changed everything for me. It
+              told me I was doing great when I thought I was being boring. Turns
+              out I just needed someone to tell me I was okay."
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar">S</div>
+              <div
+                class="author-avatar"
+                style="background: linear-gradient(135deg, #f472b6, #ec4899)"
+              >
+                R
+              </div>
               <div class="author-info">
-                <strong>Sarah K.</strong>
-                <span>Agency Owner</span>
+                <strong>Rachel, 22</strong>
+                <span>Found her confidence</span>
               </div>
             </div>
           </div>
           <div class="testimonial-card">
             <div class="stars">★★★★★</div>
             <p>
-              "The flirty mode actually works haha. Got way more responses since
-              I started using this. Highly recommend!"
+              "I have social anxiety and DMing people felt impossible. The 'Warm
+              Up' mode gives me such easy, natural replies that I actually
+              started conversations with my crush. We're dating now. 😭"
             </p>
             <div class="testimonial-author">
-              <div class="author-avatar">J</div>
+              <div
+                class="author-avatar"
+                style="background: linear-gradient(135deg, #34d399, #10b981)"
+              >
+                A
+              </div>
               <div class="author-info">
-                <strong>James R.</strong>
-                <span>Verified User</span>
+                <strong>Alex, 21</strong>
+                <span>Actually dating their crush now</span>
               </div>
             </div>
           </div>
@@ -394,24 +745,55 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- FAQ -->
     <section class="faq" id="faq">
       <div class="container">
         <div class="section-header">
-          <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <h2>
+            Questions? <span class="gradient-text">We've Got Answers.</span>
+          </h2>
         </div>
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-question">
-              Is my data safe? Do you store my messages?
+              Will people know I'm using an AI assistant?
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
               <p>
-                Your privacy is our top priority. We never store your messages.
-                Your conversations are analyzed in real-time to generate
-                suggestions, then immediately discarded. We don't have access to
-                your Instagram account.
+                Absolutely not. Our suggestions are designed to sound exactly
+                like a real person texting. They're based on YOUR conversation
+                context and the personality mode you choose. Nobody will ever
+                know — it just looks like you suddenly got really good at
+                texting.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Is it cheating? Am I being fake?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Not at all. Think of it like Grammarly for dating. You're still
+                choosing what to say — we just help you say it better. Over
+                time, you'll actually learn to text more naturally on your own.
+                It's a coach, not a replacement for you.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Is my data safe? Can you read my DMs?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Your privacy is absolute. We NEVER store your conversations.
+                Messages are analyzed in real-time to generate suggestions, then
+                immediately discarded. We have zero access to your Instagram
+                account. Everything stays on your device.
               </p>
             </div>
           </div>
@@ -422,48 +804,39 @@
             </button>
             <div class="faq-answer">
               <p>
-                No. This is a browser extension that helps you write messages -
-                similar to Grammarly. It doesn't automate anything or violate
-                Instagram's terms. You still send every message manually.
+                No. Rizz.AI is a Chrome extension that helps you write messages
+                — just like Grammarly or any text suggestion tool. It doesn't
+                automate sending, doesn't access your password, and doesn't
+                violate any terms. You manually send every message.
               </p>
             </div>
           </div>
           <div class="faq-item">
             <button class="faq-question">
-              How accurate are the AI suggestions?
+              What if I'm REALLY bad at texting?
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
               <p>
-                Our AI is trained to understand conversational context and
-                generate natural-sounding replies. Most users use the
-                suggestions as-is or with minor edits. The more messages in the
-                conversation, the better the context.
+                That's literally who we built this for! 💕 Start with the "Warm
+                Up" personality mode — it gives gentle, friendly suggestions
+                that are impossible to mess up. As you get more comfortable, try
+                "Smooth" or "Confident." You'll be amazed how quickly you
+                improve.
               </p>
             </div>
           </div>
           <div class="faq-item">
             <button class="faq-question">
-              Can I cancel my subscription anytime?
+              Can I cancel anytime?
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
               <p>
-                Absolutely! You can cancel your Pro subscription at any time
-                from your account settings. You'll continue to have access until
-                the end of your billing period.
-              </p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              Does it work on mobile?
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Currently, Instagram AI Copilot works on Chrome desktop browser
-                only. We're working on mobile solutions for the future!
+                Yes! Cancel anytime from your dashboard. No questions asked, no
+                hidden fees. You keep access until the end of your billing
+                period. We also offer a full refund within the first 7 days if
+                it's not for you.
               </p>
             </div>
           </div>
@@ -471,17 +844,21 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Final CTA -->
     <section class="cta">
       <div class="container">
         <div class="cta-content">
-          <h2>Ready to Transform Your DMs?</h2>
-          <p>Join 10,000+ users who never run out of things to say</p>
-          <a href="signup.html" class="btn btn-primary btn-large"
-            >Get Started Free →</a
-          >
+          <h2>Your Next Great Conversation<br />Starts Right Now.</h2>
+          <p>
+            Join 10,000+ people who stopped overthinking and started connecting.
+            Free forever plan available.
+          </p>
+          <a href="signup.html" class="btn btn-primary btn-large btn-glow">
+            Start Free — Change Your Dating Life →
+          </a>
           <p class="cta-note">
-            Free forever plan available. No credit card required.
+            Free plan available forever. No credit card required. Cancel
+            anytime.
           </p>
         </div>
       </div>
@@ -493,12 +870,14 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="#" class="logo">
-              <span class="logo-icon">✨</span>
-              <span class="logo-text">AI Copilot</span>
+              <span class="logo-icon">💕</span>
+              <span class="logo-text"
+                >Rizz<span class="logo-dot">.AI</span></span
+              >
             </a>
             <p>
-              The AI-powered Instagram DM assistant that helps you craft the
-              perfect reply, every time.
+              The AI dating coach that lives in your Instagram DMs. Built with
+              love by people who know how hard texting can be.
             </p>
           </div>
           <div class="footer-links">
@@ -506,7 +885,6 @@
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
-            <a href="changelog.html">Changelog</a>
           </div>
           <div class="footer-links">
             <h4>Legal</h4>
@@ -516,13 +894,16 @@
           </div>
           <div class="footer-links">
             <h4>Support</h4>
-            <a href="mailto:support@aicopilot.com">Contact Us</a>
-            <a href="help.html">Help Center</a>
-            <a href="https://twitter.com/aicopilot">Twitter</a>
+            <a href="mailto:hey@rizz-ai.com">Contact Us</a>
+            <a href="https://twitter.com/rizzai">Twitter</a>
+            <a href="https://discord.gg/rizzai">Discord</a>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 Instagram AI Copilot. All rights reserved.</p>
+          <p>
+            &copy; 2026 Rizz.AI — Built for people who deserve great
+            conversations.
+          </p>
         </div>
       </div>
     </footer>
