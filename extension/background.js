@@ -1,14 +1,26 @@
 /**
- * Instagram AI Copilot - Background Service Worker
+ * Rizz.AI — Background Service Worker
  *
- * Handles communication between content script and external API.
+ * Handles communication between content script and the API.
  * This runs as a service worker in Chrome Extension Manifest v3.
  */
+
+// Valid dating personality modes
+const VALID_PERSONALITIES = [
+  "warmup",
+  "smooth",
+  "chill", // Free
+  "flirty",
+  "bold",
+  "witty",
+  "deep",
+  "rizz", // Pro
+];
 
 // Default settings
 const DEFAULT_SETTINGS = {
   apiUrl: "http://localhost:3000",
-  personality: "neutral",
+  personality: "warmup",
   enabled: true,
 };
 
@@ -16,13 +28,21 @@ const DEFAULT_SETTINGS = {
  * Initialize settings on installation
  */
 chrome.runtime.onInstalled.addListener(async () => {
-  console.log("Instagram AI Copilot installed!");
+  console.log("💕 Rizz.AI — Dating Coach installed!");
 
-  // Set default settings
+  // Set default settings or migrate old ones
   const existingSettings = await chrome.storage.sync.get("settings");
   if (!existingSettings.settings) {
     await chrome.storage.sync.set({ settings: DEFAULT_SETTINGS });
     console.log("Default settings initialized");
+  } else {
+    // Migrate old personality values to new dating ones
+    const current = existingSettings.settings;
+    if (!VALID_PERSONALITIES.includes(current.personality)) {
+      current.personality = "warmup";
+      await chrome.storage.sync.set({ settings: current });
+      console.log("Migrated personality to 'warmup'");
+    }
   }
 });
 
@@ -42,12 +62,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === "GET_SETTINGS") {
     chrome.storage.sync
       .get("settings")
-      .then((result) =>
-        sendResponse({
-          success: true,
-          data: result.settings || DEFAULT_SETTINGS,
-        }),
-      )
+      .then((result) => {
+        const settings = result.settings || DEFAULT_SETTINGS;
+        // Always ensure personality is valid
+        if (!VALID_PERSONALITIES.includes(settings.personality)) {
+          settings.personality = "warmup";
+        }
+        sendResponse({ success: true, data: settings });
+      })
       .catch((error) => sendResponse({ success: false, error: error.message }));
 
     return true;
@@ -83,7 +105,11 @@ async function handleGenerateReply(data) {
       },
       body: JSON.stringify({
         conversation,
-        personality: personality || settings.personality,
+        personality: VALID_PERSONALITIES.includes(personality)
+          ? personality
+          : VALID_PERSONALITIES.includes(settings.personality)
+            ? settings.personality
+            : "warmup",
       }),
     });
 
@@ -95,7 +121,8 @@ async function handleGenerateReply(data) {
     }
 
     const responseData = await response.json();
-    return responseData.replies;
+    // Return full response including tip
+    return { replies: responseData.replies, tip: responseData.tip };
   } catch (error) {
     console.error("API call failed:", error);
     throw new Error(`Failed to generate replies: ${error.message}`);

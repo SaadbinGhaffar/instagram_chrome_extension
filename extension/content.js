@@ -1,11 +1,11 @@
 /**
- * Instagram AI Copilot - Content Script
+ * Rizz.AI — Content Script (Dating Edition)
  *
  * This script runs on Instagram web pages and:
  * 1. Detects the DM interface
- * 2. Injects the AI Suggest button
+ * 2. Injects the Rizz.AI button
  * 3. Extracts conversation messages
- * 4. Displays AI-generated reply suggestions
+ * 4. Displays AI-generated reply suggestions with confidence levels
  */
 
 (function () {
@@ -567,8 +567,8 @@
     suggestButton = document.createElement("button");
     suggestButton.id = "ai-copilot-suggest-btn";
     suggestButton.className = "ai-copilot-btn";
-    suggestButton.innerHTML = "✨ AI Suggest";
-    suggestButton.title = "Get AI-powered reply suggestions";
+    suggestButton.innerHTML = "💕 Rizz.AI";
+    suggestButton.title = "Get AI-powered dating reply suggestions";
 
     suggestButton.addEventListener("click", handleSuggestClick);
 
@@ -658,7 +658,7 @@
     if (suggestButton) {
       suggestButton.disabled = true;
       suggestButton.innerHTML =
-        '<span class="ai-copilot-spinner"></span> Thinking...';
+        '<span class="ai-copilot-spinner"></span> Crafting replies...';
     }
 
     if (suggestionsContainer) {
@@ -666,7 +666,7 @@
       suggestionsContainer.innerHTML = `
         <div class="ai-copilot-loading">
           <div class="ai-copilot-spinner"></div>
-          <span>Generating suggestions...</span>
+          <span class="ai-copilot-loading-text">💕 Reading conversation & crafting perfect replies...</span>
         </div>
       `;
     }
@@ -678,7 +678,7 @@
   function showError(message) {
     if (suggestButton) {
       suggestButton.disabled = false;
-      suggestButton.innerHTML = "✨ AI Suggest";
+      suggestButton.innerHTML = "💕 Rizz.AI";
     }
 
     if (suggestionsContainer) {
@@ -695,33 +695,56 @@
   }
 
   /**
-   * Display reply suggestions
+   * Display reply suggestions with confidence levels and tip
    */
-  function showSuggestions(replies) {
+  function showSuggestions(data) {
+    // Support both old format (array) and new format (object with replies & tip)
+    const replies = Array.isArray(data) ? data : data.replies;
+    const tip = Array.isArray(data) ? null : data?.tip;
+
     if (suggestButton) {
       suggestButton.disabled = false;
-      suggestButton.innerHTML = "✨ AI Suggest";
+      suggestButton.innerHTML = "💕 Rizz.AI";
     }
 
     if (!suggestionsContainer) return;
 
+    const confidenceLevels = [
+      { label: "😊 Safe", desc: "Easy to send when you're nervous" },
+      { label: "💪 Confident", desc: "Shows more personality" },
+      { label: "🔥 Bold", desc: "Could create a real spark" },
+    ];
+
     suggestionsContainer.classList.remove("hidden");
     suggestionsContainer.innerHTML = `
       <div class="ai-copilot-header">
-        <span>💡 Reply Suggestions</span>
-        <button class="ai-copilot-close-btn" id="ai-copilot-close">×</button>
+        <div class="ai-copilot-header-left">
+          <span>💕 Rizz.AI Suggestions</span>
+        </div>
+        <button class="ai-copilot-close-btn" id="ai-copilot-close">&times;</button>
       </div>
       <div class="ai-copilot-replies">
         ${replies
           .map(
             (reply, index) => `
           <button class="ai-copilot-reply" data-index="${index}">
+            <span class="reply-label">${confidenceLevels[index]?.label || `Option ${index + 1}`}</span>
             ${escapeHtml(reply)}
           </button>
         `,
           )
           .join("")}
       </div>
+      ${
+        tip
+          ? `
+        <div class="ai-copilot-tip">
+          <span class="ai-copilot-tip-icon">${tip.emoji || "💡"}</span>
+          <div><strong>${tip.title || "Tip"}:</strong> ${escapeHtml(tip.tip || "")}</div>
+        </div>
+      `
+          : ""
+      }
     `;
 
     // Add event listeners
@@ -836,7 +859,7 @@
       const settingsResponse = await chrome.runtime.sendMessage({
         type: "GET_SETTINGS",
       });
-      const personality = settingsResponse.data?.personality || "neutral";
+      const personality = settingsResponse.data?.personality || "warmup";
 
       // Request AI suggestions
       const response = await chrome.runtime.sendMessage({
@@ -851,15 +874,17 @@
         throw new Error(response.error || "Failed to generate replies");
       }
 
-      if (
-        !response.data ||
-        !Array.isArray(response.data) ||
-        response.data.length === 0
-      ) {
+      // Handle both old format (array) and new format (object with replies & tip)
+      const responseData = response.data;
+      const replies =
+        responseData?.replies ||
+        (Array.isArray(responseData) ? responseData : null);
+
+      if (!replies || !Array.isArray(replies) || replies.length === 0) {
         throw new Error("No suggestions received");
       }
 
-      showSuggestions(response.data);
+      showSuggestions(responseData);
     } catch (error) {
       console.error("Error generating suggestions:", error);
       showError(error.message || "Failed to generate suggestions");
@@ -881,7 +906,7 @@
       return;
     }
 
-    console.log("Instagram AI Copilot: Initializing...");
+    console.log("Rizz.AI: Initializing...");
 
     try {
       // Wait for message input to appear
@@ -893,7 +918,7 @@
 
       if (success) {
         isInitialized = true;
-        console.log("Instagram AI Copilot: Ready!");
+        console.log("💕 Rizz.AI: Ready! Go get 'em!");
       }
     } catch (error) {
       console.warn("Instagram AI Copilot: Failed to initialize", error);
